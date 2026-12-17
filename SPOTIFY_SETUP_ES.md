@@ -1,5 +1,8 @@
 # Spotify en GTA6-FM (PS5, sin PC)
 
+> **Todo en uno (`gta6fm-todo-en-uno.elf`)**: ya no trae la emisora Spotify. La radio es **Miami YTRadio** (YouTube Music) y Spotify se usa desde su app nativa con Spotless. Esta guía sirve para `gta6fm.elf` solo, o para el todo en uno con `ytradio=0` en `radio.txt` (radio propia sin emisora Spotify).
+
+
 GTA6-FM habla directamente con Spotify desde la PS5, por HTTPS con certificado verificado (BearSSL integrado en el ELF, con los certificados raíz incluidos). **No necesitas tener el PC encendido.** `spotify_bridge.py` ya no se usa.
 
 El audio lo reproduce la **app oficial de Spotify de la PS5** (Spotify Connect). GTA6-FM no descarga ni graba canciones: solo envía reproducir, pausa, siguiente, anterior y volumen, y lee qué canción suena para mostrarla en la rueda.

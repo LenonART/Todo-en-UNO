@@ -19,11 +19,13 @@
 EMBED(vr_x_ps5debug, "extra/ps5debug.elf");
 EMBED(vr_x_framegen, "extra/framegen.elf");
 EMBED(vr_x_leonida,  "extra/leonida.elf");
+EMBED(vr_x_ytradio,  "extra/ytradio.elf");
 
 static struct { const char *name; uint8_t *b, *e; int sent; } X[] = {
     [VR_X_PS5DEBUG] = { "ps5debug", vr_x_ps5debug_start, vr_x_ps5debug_end, 0 },
     [VR_X_FRAMEGEN] = { "framegen", vr_x_framegen_start, vr_x_framegen_end, 0 },
     [VR_X_LEONIDA]  = { "leonida",  vr_x_leonida_start,  vr_x_leonida_end,  0 },
+    [VR_X_YTRADIO]  = { "ytradio",  vr_x_ytradio_start,  vr_x_ytradio_end,  0 },
 };
 
 int vr_extra_bundled(int id) { (void)id; return 1; }

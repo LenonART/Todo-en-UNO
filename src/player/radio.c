@@ -135,7 +135,7 @@ static void drain_service_log(void) {
 // ---------------- settings + playlist ----------------
 static int g_shuffle = 1, g_volume = 35, g_mode_car = 1;
 static int g_spotless = VR_SPOTLESS_AUTO;
-static int g_framegen = 1, g_ps5debug = 1, g_leonida = 1;   /* all-in-one build: which bundled payloads to launch */
+static int g_framegen = 1, g_ps5debug = 1, g_leonida = 1, g_ytradio = 1;   /* all-in-one build: which bundled payloads to launch */
 static int g_user_pause;
 static int g_spotify_mode;
 static double g_spotify_ui_t;
@@ -159,7 +159,10 @@ static void load_settings(void) {
                        "# all-in-one ELF: 1 = also start that payload, 0 = do not\n"
                        "ps5debug=1\n"
                        "framegen=1\n"
-                       "leonida=1\n");
+                       "leonida=1\n"
+                       "# ytradio=1: Miami YTRadio (YouTube Music) is the radio and GTA6-FM only\n"
+                       "# launches; ytradio=0: GTA6-FM's own radio with local music (no Spotify station)\n"
+                       "ytradio=1\n");
             fclose(f);
         }
         return;
@@ -173,6 +176,7 @@ static void load_settings(void) {
         else if (!strncmp(l, "framegen=", 9)) g_framegen = atoi(l + 9) != 0;
         else if (!strncmp(l, "ps5debug=", 9)) g_ps5debug = atoi(l + 9) != 0;
         else if (!strncmp(l, "leonida=", 8)) g_leonida = atoi(l + 8) != 0;
+        else if (!strncmp(l, "ytradio=", 8)) g_ytradio = atoi(l + 8) != 0;
         else if (!strncmp(l, "spotless=", 9))
             g_spotless = !strncmp(l + 9, "auto", 4) ? VR_SPOTLESS_AUTO : atoi(l + 9) ? VR_SPOTLESS_ALWAYS : VR_SPOTLESS_OFF;
     }
@@ -365,7 +369,7 @@ static int poll_game(void) {
         int pad = game_poll_pad();
         if (pad == 1) return C_NEXT;
         if (pad == -1) return C_PREV;
-        if (pad == 2) return C_SPOTIFY;
+        if (pad == 2 && g_sp_idx >= 0) return C_SPOTIFY;   /* no station in the all-in-one */
     }
     if (t - g_gpoll < 0.25) return C_NONE;
     g_gpoll = t;
@@ -797,6 +801,9 @@ static void launch_extras(void) {
         if (vr_extra_launch(VR_X_LEONIDA, Ls)) notify("Leonida: no se pudo lanzar (radio.log)");
         else sleep(3);
     }
+    /* The radio is Miami YTRadio: it hooks the same wheel sites and hidden station as our own
+       game hooks, so with it on GTA6-FM installs nothing in the game (see main). */
+    if (g_ytradio && vr_extra_launch(VR_X_YTRADIO, Ls)) notify("Miami YTRadio: no se pudo lanzar (radio.log)");
 }
 
 int main(void) {
@@ -809,6 +816,15 @@ int main(void) {
     /* First of all, also when GTA6-FM is already running: the generator has to be
        waiting before the game opens, and it arms for one launch only. */
     launch_extras();
+    if (vr_extra_bundled(VR_X_YTRADIO) && g_ytradio) {
+        /* All-in-one: the radio is Miami YTRadio. GTA6-FM only launches: Spotless (sign-in of
+           the PS5 Spotify app) and nothing in the game, no Spotify station. */
+        (void)vr_spotless_launch(g_spotless, Ls);
+        L("ytradio on: GTA6-FM radio off, launcher done");
+        notify("Todo en UNO: listo (radio: Miami YTRadio)");
+        if (g_log) fclose(g_log);
+        return 0;
+    }
     notify("GTA6-FM loaded — waiting for GTA VI");
 
     int lock = socket(AF_INET, SOCK_DGRAM, 0);
@@ -851,7 +867,9 @@ int main(void) {
     L("ports: http %d, service %d, control %d%s, lock %d, log %d", HTTP_PORT_, SVC_PORT, CTL_PORT,
       g_ctl_legacy >= 0 ? " (+9112)" : "", LOCK_PORT, LOG_PORT);
 
-    (void)vr_spotify_init(Ls);   /* optional: without client_id/Premium the station runs in manual mode */
+    /* All-in-one: no Spotify station (its audio cannot reach the radio; the Spotify app works natively). */
+    int no_sp = vr_extra_bundled(VR_X_YTRADIO);
+    if (!no_sp) (void)vr_spotify_init(Ls);   /* optional: without client_id/Premium the station runs in manual mode */
     scan(DIR_);
     for (int u = 0; u < 8; u++) { char p[32]; snprintf(p, sizeof p, "/mnt/usb%d/radio", u); scan(p); }
     load_stations();
@@ -861,7 +879,7 @@ int main(void) {
         srand((unsigned)time(NULL));
         for (int i = g_nt - 1; i > 0; i--) { int j = rand() % (i + 1); char *x = g_tracks[i]; g_tracks[i] = g_tracks[j]; g_tracks[j] = x; }
     }
-    place_spotify_station();
+    if (!no_sp) place_spotify_station();
     if (!g_nt) { notify("no music or stations found in " DIR_); return 1; }
     if (g_sp_idx >= 0) L("Spotify station in list at index %d", g_sp_idx);
     { int ns = 0; for (int j = 0; j < g_nt; j++) if (vr_is_stream(url_of(g_tracks[j]))) ns++;
@@ -926,6 +944,7 @@ int main(void) {
         if (c == C_STOP) break;
         if (c == C_SPOTIFY) {
             pkt(8, NULL, 0);
+            if (no_sp) continue;
             if (g_sp_idx < 0 && vr_spotify_init(Ls) == 0) {   /* spotify.txt edited after start */
                 place_spotify_station();
                 L("Spotify: spotify.txt reloaded, station added at index %d", g_sp_idx);

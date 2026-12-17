@@ -109,6 +109,7 @@ Todo en UNO es de **LenonART**: Spotify en la rueda, el puente, el lanzador todo
 |---|---|---|---|
 | GTA6-FM | Autor original de GTA6-FM | Proyecto base: radio por internet y música local en la rueda | Ver [README original](docs/README_GTA6-FM_original.md) |
 | [VI-Patch](https://github.com/ZiZc3/VI-Patch) | **ZiZc3** | Ingeniería inversa de la radio de GTA VI: inyección en la rueda, cuevas de código, detección de vehículo, captura del nombre | Ver su repositorio |
+| [Miami YTRadio](https://github.com/tepaseointenso/miami-ytradio) | **tepaseointenso** | Método de los controles en la rueda abierta (R2 / L2 / Cuadrado) y la lectura del mando. Su emisora de YouTube Music **no** va incluida: es un payload aparte | GPL-3.0 |
 | [Spotless](https://github.com/abhi245y/spotless) | **abhi245y** | Inicio de sesión de la app de Spotify sin PSN (incluido sin cambios en `src/third_party/spotless`) | GPL-3.0 |
 | [ps5debug-NG](https://github.com/Pharaoh2k/ps5debug-NG) | **Pharaoh2k** (basado en ps5debug de **Ctn**) | Depurador que necesita Leonida | GPL-3.0 |
 | [ps5-mvfg](https://github.com/Swordpdf/ps5-mvfg) | **Sword** ([@Swordpdf](https://github.com/Swordpdf)) y colaboradores | Generador de cuadros original | GPL-3.0 |

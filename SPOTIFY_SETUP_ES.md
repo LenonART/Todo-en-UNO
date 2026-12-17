@@ -10,7 +10,7 @@ El audio lo reproduce la **app oficial de Spotify de la PS5** (Spotify Connect).
 |---|---|---|
 | Configuración | Ninguna | Client ID + iniciar sesión (pasos 1–3) |
 | Al poner la emisora SPOTIFY | Se calla la radio del juego y GTA6-FM; suena la app de Spotify de la PS5 | Igual, y además Spotify empieza a sonar solo |
-| Reproducir / pausa / siguiente | Botón PS → tarjeta **Música** | Automático; R1 + Arriba pausa/reanuda |
+| Reproducir / pausa / siguiente | Botón PS → tarjeta **Música** | Automático; en la rueda, Izquierda + Cuadrado pausa/reanuda |
 | Pausa al bajar del coche o cambiar de emisora | No (hazlo desde la tarjeta Música) | Sí, automática |
 | Canción en la rueda | Solo `SPOTIFY` | `SPOTIFY: canción - artista` |
 
@@ -32,7 +32,7 @@ Se hace una vez. Con `spotless=auto` (por defecto, en `radio.txt`) GTA6-FM no lo
 
 1. Abre la app **Spotify** en la PS5 y pon música (cuenta gratuita, con anuncios).
 2. Vuelve a GTA VI (deja Spotify abierto en segundo plano).
-3. En el coche elige la emisora **Custom** y ve a **SPOTIFY** (primera de la lista, o **R1 + Arriba**).
+3. En el coche elige la emisora **Custom** y ve a **SPOTIFY** (primera de la lista, o mantén **Izquierda** + **Cuadrado** en la rueda).
 4. Controla la música con el **botón PS → Música**.
 
 ## 1. (Solo Premium) Crear la app de Spotify
@@ -62,7 +62,7 @@ Las líneas antiguas `bridge_ip`, `bridge_port` y `bridge_key` se pueden borrar;
 
 Elige una de estas dos formas:
 
-- **En la PS5:** sintoniza la emisora **SPOTIFY** y pulsa **R1 + Arriba**. Se abre el navegador de la PS5 con el login de Spotify. Al aceptar, verás "Cuenta de Spotify conectada". Vuelve al juego.
+- **En la PS5:** sintoniza la emisora **SPOTIFY** y, con la rueda abierta, pulsa **Cuadrado**. Se abre el navegador de la PS5 con el login de Spotify. Al aceptar, verás "Cuenta de Spotify conectada". Vuelve al juego.
 - **Desde el móvil** (en la misma Wi-Fi): abre `http://<IP-de-la-PS5>:1853` (la notificación de la PS5 te muestra la IP) y pulsa **Conectar Spotify**. Al final, Spotify te lleva a una página `127.0.0.1` que no carga. Es normal: copia la dirección completa de esa página, vuelve a `http://<IP-de-la-PS5>:1853` y pégala en el cuadro.
 
 La sesión se guarda en `/data/gta6-fm/spotify_token.txt` y se renueva sola. No compartas ese archivo.
@@ -75,13 +75,13 @@ La sesión se guarda en `/data/gta6-fm/spotify_token.txt` y se renueva sola. No 
 
 | Control en el juego | Resultado |
 |---|---|
-| R1 + Derecha / Izquierda | Recorre la lista; SPOTIFY es la primera entrada |
-| R1 + Arriba | Salta a SPOTIFY. Si ya estás en ella: inicia sesión si falta, o pausa/reanuda |
+| Mantener Izquierda (rueda) + toque de R2 / L2 | Siguiente / anterior de la lista; SPOTIFY es la primera entrada |
+| Mantener Izquierda (rueda) + Cuadrado | Salta a SPOTIFY. Si ya estás en ella: inicia sesión si falta, o pausa/reanuda |
 | Salir del vehículo o cambiar de emisora | Spotify se pausa solo y vuelve al regresar |
 
 En la rueda aparece `canción - artista`. La emisora Custom del juego queda en silencio mientras suena Spotify.
 
-El botón **Arriba** (`0x1000`) no está verificado en consola. Si R1 + Arriba no responde, mira en `radio.log` las líneas `pad: held mask 0x...` al pulsarlo y ajusta `PAD_UP` en `src/player/game.c`.
+Los botones solo cuentan con la rueda abierta sobre Custom. Si no responden, mira en `radio.log` las líneas `pad (wheel open): ...`.
 
 ## 5. Comandos UDP (puerto 1855, o 9112 si está libre, para un Mod Menu)
 
@@ -104,7 +104,7 @@ echo "spotify status" | nc -u -w1 <IP_DE_LA_PS5> 1855
 - Los controles de reproducción de la Web API requieren **Spotify Premium**.
 - La PS5 tiene que aparecer en Spotify Connect a través de la Web API. Si no aparece (`Spotify: abre la app en la PS5`), abre Spotify en la consola y reproduce algo. Spotify advierte de que algunos dispositivos no se exponen en la API; en ese caso no se puede controlar.
 - La página de login escucha en el puerto `1853` de la PS5, solo en tu red local. No abras ese puerto en el router.
-- Abrir el navegador de la PS5 con R1 + Arriba usa `sceSystemServiceLaunchWebBrowser`; si en tu firmware no se abre, usa el método del móvil.
+- Abrir el navegador de la PS5 con Cuadrado en la rueda usa `sceSystemServiceLaunchWebBrowser`; si en tu firmware no se abre, usa el método del móvil.
 
 ## Todo en uno: GTA6-FM + ps5debug-NG + generador de cuadros + Leonida
 

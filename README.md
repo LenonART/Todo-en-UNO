@@ -51,9 +51,55 @@ Para `make todo`, pon en `extra/`:
 
 1. Con GTA VI **cerrado**, envía solo `gta6fm-todo-en-uno.elf` al cargador de ELF.
 2. Espera los avisos y abre GTA VI.
-3. Leonida se abre con **R3 + Derecha**. En la rueda de radio, elige **SPOTIFY / Custom**.
+3. Leonida se abre con **R3 + Derecha**. En la rueda de radio, elige **SPOTIFY / Custom**. Todos los botones: [Controles del mando](#controles-del-mando).
 
 Ajustes, botones y avisos sobre Leonida (Weather fix, 120 Hz, FPS): [SPOTIFY_SETUP_ES.md](SPOTIFY_SETUP_ES.md).
+
+## Controles del mando
+
+### Activar cada parte
+
+| Parte | Cómo se activa |
+|---|---|
+| Todo (ps5debug-NG → generador → Leonida → radio) | Con GTA VI **cerrado**, envía `gta6fm-todo-en-uno.elf` y espera los avisos; luego abre el juego |
+| Cada parte por separado | En `/data/gta6-fm/radio.txt`: `ps5debug=0`, `framegen=0` o `leonida=0` deja de lanzarla |
+| Iniciar sesión en Spotify | En la rueda, con **SPOTIFY** elegida, pulsa **Cuadrado** (o abre `http://IP-de-la-PS5:1853` en el móvil) |
+
+### Radio y Spotify (GTA6-FM)
+
+Todo funciona **solo con la rueda de radio abierta** sobre la emisora **Custom / SPOTIFY**, para no chocar con otros mods.
+
+| Combinación | Qué hace |
+|---|---|
+| Mantener **Izquierda** (cruceta) | Abre la rueda de radio del juego; elige **Custom** |
+| Mantener **Izquierda** + toque de **R2** | Siguiente emisora o canción de la lista Custom |
+| Mantener **Izquierda** + toque de **L2** | Emisora o canción anterior |
+| Mantener **Izquierda** + **Cuadrado** | Salta a **SPOTIFY**. Si ya estás en ella: inicia sesión si falta, o pausa / reanuda |
+| Bajar del vehículo o cambiar de emisora | La música se pausa sola y vuelve al regresar |
+| Botón **PS** → tarjeta **Música** | Control de Spotify sin Premium (reproducir, pausa, siguiente) |
+
+Un toque es soltar el gatillo antes de 0,7 s. Con **L1** o **L3** pulsados no cuenta, para no chocar con la rueda de armas ni con otros mods.
+
+### Generador de cuadros (Frame Gen NEXT)
+
+| Combinación | Qué hace |
+|---|---|
+| Mantener **L1 + R1** y pulsar el **panel táctil** | Abre o cierra el menú del generador |
+
+### Leonida Menu v0.7
+
+| Combinación | Qué hace |
+|---|---|
+| **R3 + Derecha** (cruceta) | Abre el menú Leonida (solo en modo historia; se puede cambiar en el menú) |
+| **L2 + R2 + Triángulo** | Abre VI2GETHER (experimental) |
+
+Las demás funciones de Leonida muestran su botón dentro del menú.
+Algunas usan botones que también usas al conducir o disparar (por ejemplo L3 en Nitro o Salto, R3 en Armas del coche, L2 + X en Parada instantánea).
+Actívalas solo si las vas a usar.
+
+### ps5debug-NG
+
+No tiene combinaciones: corre en segundo plano (puerto 744) porque Leonida lo necesita.
 
 ## Créditos
 

@@ -1,0 +1,8 @@
+*.elf
+build/
+__pycache__/
+*.pyc
+spotify_bridge.json
+spotify_token*
+radio.txt
+logs/

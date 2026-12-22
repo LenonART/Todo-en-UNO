@@ -1,6 +1,6 @@
 # Spotify en GTA6-FM (PS5, sin PC)
 
-> **Todo en uno (`gta6fm-todo-en-uno.elf`)**: ya no trae la emisora Spotify. La radio es **Miami YTRadio** (YouTube Music) y Spotify se usa desde su app nativa con Spotless. Esta guía sirve para `gta6fm.elf` solo, o para el todo en uno con `ytradio=0` en `radio.txt` (radio propia sin emisora Spotify).
+> **Todo en uno (`TODO-EN-UNO-V2.elf`)**: ya no trae la emisora Spotify. La radio es **Miami YTRadio** (YouTube Music) y Spotify se usa desde su app nativa con Spotless. Esta guía sirve para `gta6fm.elf` solo, o para el todo en uno con `ytradio=0` en `radio.txt` (radio propia sin emisora Spotify).
 
 
 GTA6-FM habla directamente con Spotify desde la PS5, por HTTPS con certificado verificado (BearSSL integrado en el ELF, con los certificados raíz incluidos). **No necesitas tener el PC encendido.** `spotify_bridge.py` ya no se usa.
@@ -111,7 +111,7 @@ echo "spotify status" | nc -u -w1 <IP_DE_LA_PS5> 1855
 
 ## Todo en uno: GTA6-FM + ps5debug-NG + generador de cuadros + Leonida
 
-`make todo` crea `gta6fm-todo-en-uno.elf`, que lleva dentro los ELF de `extra/`:
+`make todo` crea `TODO-EN-UNO-V2.elf`, que lleva dentro los ELF de `extra/`:
 `ps5debug.elf` (1.3.3), `framegen.elf` y `leonida.elf` (0.7). Los lanza en ese orden.
 
 1. Con GTA VI **cerrado**, envía solo ese ELF (no envíes además los otros).
@@ -124,7 +124,7 @@ Leonida necesita ps5debug. Si ps5debug ya está en marcha, no se lanza otra vez.
 
 ### Solo Leonida aplica parches
 
-El generador incluido (Frame Gen global ligero17) solo aplica un parche a GTA VI: "memoria de GPU -1 GiB" en PS5
+El generador incluido (Frame Gen global ligero16) solo aplica un parche a GTA VI: "memoria de GPU -1 GiB" en PS5
 base, el que necesita para funcionar. Todos los demás parches del juego son de Leonida. Con el cambio de
 `extra/framegen-global.patch`, en GTA VI el generador no pone su bloque de memoria en la zona 0xE7C0000-0xE7C8000,
 donde Leonida y Miami YTRadio guardan sus datos.

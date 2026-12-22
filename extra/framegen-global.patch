@@ -1,5 +1,5 @@
---- a/native/global/glob_core.c	2026-12-22 03:08:34.845082896 -0500
-+++ b/native/global/glob_core.c	2026-12-22 03:08:34.917680510 -0500
+--- a/native/global/glob_core.c	2026-12-22 02:34:27.728685840 -0500
++++ b/native/global/glob_core.c	2026-12-22 02:34:27.799296409 -0500
 @@ -326,6 +326,10 @@
          glob_why = "the game image base cannot be read yet";
          return 0;

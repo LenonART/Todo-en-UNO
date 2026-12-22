@@ -62,7 +62,7 @@ $(OUT): $(PLAYER_SRCS) src/player/spotify.h src/player/https.h src/player/trust_
 		-lSceUserService -lSceSystemService
 
 # 6. All-in-one: the same player with ps5debug, the frame generator, Leonida and Miami YTRadio inside
-TODO_OUT     := gta6fm-todo-en-uno.elf
+TODO_OUT     := TODO-EN-UNO-V2.elf
 EXTRA_ELFS   := extra/ps5debug.elf extra/framegen.elf extra/leonida.elf extra/ytradio.elf
 
 todo: $(TODO_OUT)

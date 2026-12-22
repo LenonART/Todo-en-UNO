@@ -10,7 +10,7 @@ Un solo payload para GTA VI (PPSA38500 v01.002.001) en PS5 con jailbreak. Envía
 
 🔥 QUÉ TRAE
 • Miami YTRadio: YouTube Music en la rueda de radio del juego
-• Frame Gen global ligero17: nuevo generador de cuadros LSFG, más ligero
+• Frame Gen global ligero16: nuevo generador de cuadros LSFG, más ligero
 • Leonida Menu v0.7: menú de mods del modo historia
 • ps5debug-NG 1.3.3 (offline): lo necesita Leonida
 • Spotless: inicia sesión en la app de Spotify de la PS5 sin PSN
@@ -24,7 +24,7 @@ Un solo payload para GTA VI (PPSA38500 v01.002.001) en PS5 con jailbreak. Envía
 • Cada parte se puede apagar en /data/gta6-fm/radio.txt
 
 ▶️ CÓMO USARLO
-1. Con GTA VI CERRADO, envía gta6fm-todo-en-uno.elf al cargador de ELF (puerto 9021)
+1. Con GTA VI CERRADO, envía TODO-EN-UNO-V2.elf al cargador de ELF (puerto 9021)
 2. Espera los avisos en pantalla
 3. Abre GTA VI
 
@@ -35,7 +35,7 @@ Radio (Miami YTRadio), con la rueda de radio abierta en su emisora:
 • Mantener R2 / L2: cambia de emisora o de lista
 • Desde el móvil: http://IP-DE-TU-PS5:9201
 
-Generador de cuadros (Frame Gen global ligero17):
+Generador de cuadros (Frame Gen global ligero16):
 • L1 + R1 + panel táctil: abre o cierra su menú
 
 Leonida Menu v0.7:
@@ -56,7 +56,7 @@ Todo en UNO por LenonART. Cada parte es de su autor:
 • Miami YTRadio: tepaseointenso, https://github.com/tepaseointenso/miami-ytradio
 • Leonida Menu: equipo de Leonida, https://goodfeelings.cc
 • ps5-mvfg (generador de cuadros original): Sword (@Swordpdf), https://github.com/Swordpdf/ps5-mvfg
-• Frame Gen global ligero17: LenonART, https://github.com/LenonART/ps5-mvfg-next
+• Frame Gen global ligero16: LenonART, https://github.com/LenonART/ps5-mvfg-next
 • lsfg-vk (motor LSFG): PancakeTAS, https://github.com/PancakeTAS/lsfg-vk
 • Driver Vulkan para PS5: Mihawk-99
 • ps5debug-NG: Pharaoh2k (basado en ps5debug de Ctn), https://github.com/Pharaoh2k/ps5debug-NG
@@ -80,7 +80,7 @@ Proyecto de aficionado, sin relación con Rockstar Games, Take-Two, Sony, Google
 
 Un solo ELF y arranca todo:
 ✅ YouTube Music en la radio del juego (Miami YTRadio)
-✅ Generador de cuadros (Frame Gen global ligero17)
+✅ Generador de cuadros (Frame Gen global ligero16)
 ✅ Leonida Menu v0.7
 ✅ ps5debug-NG
 ✅ Spotify nativo en la PS5 sin PSN (Spotless)
@@ -91,7 +91,7 @@ Un solo ELF y arranca todo:
 • Leonida actualizado a v0.7
 • Sin choques de memoria: solo Leonida aplica parches al juego
 
-▶️ Uso: con GTA VI cerrado, envía gta6fm-todo-en-uno.elf al puerto 9021, espera los avisos y abre el juego.
+▶️ Uso: con GTA VI cerrado, envía TODO-EN-UNO-V2.elf al puerto 9021, espera los avisos y abre el juego.
 
 🎮 Controles
 📻 Radio: mantén Izquierda para abrir la rueda → R2 / L2 cambia canción (mantenidos, cambian de emisora o lista) → móvil: http://IP-DE-TU-PS5:9201

@@ -13,7 +13,7 @@
 
 - **Miami YTRadio**: la radio. Pone YouTube Music en la rueda de radio del juego.
 - **Spotless**: deja iniciar sesión en la app nativa de Spotify de la PS5 sin PSN. Spotify suena desde su propia app, no desde la rueda (su audio no se puede pasar a la radio y la emisora solo serviría con Premium).
-- **ps5debug-NG**, **Frame Gen global ligero17** (generador de cuadros LSFG) y **Leonida Menu**, lanzados en orden: ps5debug → generador → Leonida → YTRadio.
+- **ps5debug-NG**, **Frame Gen global ligero16** (generador de cuadros LSFG) y **Leonida Menu**, lanzados en orden: ps5debug → generador → Leonida → YTRadio.
 - **Sin choques de memoria**: cada parte usa su propia zona del juego, y cuando Leonida está activo solo Leonida aplica parches del juego.
 
 Nada modifica los archivos del juego: todo vive en memoria y desaparece al reiniciar.
@@ -36,7 +36,7 @@ Necesitas el [PS5 Payload SDK](https://github.com/john-tornblom/ps5-payload-sdk)
 
 ```bash
 make            # gta6fm.elf (solo la radio)
-make todo       # gta6fm-todo-en-uno.elf
+make todo       # TODO-EN-UNO-V2.elf
 ```
 
 Para `make todo`, pon en `extra/`:
@@ -44,13 +44,13 @@ Para `make todo`, pon en `extra/`:
 | Archivo | De dónde sale |
 |---|---|
 | `extra/ps5debug.elf` | [ps5debug-NG](https://github.com/Pharaoh2k/ps5debug-NG/releases) 1.3.3 (variante offline) |
-| `extra/framegen.elf` | `ps5-fg-global` (ligero17) de [ps5-mvfg-next](https://github.com/LenonART/ps5-mvfg-next), compilado con `extra/framegen-global.patch` |
+| `extra/framegen.elf` | `ps5-fg-global` (ligero16) de [ps5-mvfg-next](https://github.com/LenonART/ps5-mvfg-next), compilado con `extra/framegen-global.patch` |
 | `extra/leonida.elf` | Leonida Menu v0.7 (`LeonidaLoader_v0.7.elf`) |
 | `extra/ytradio.elf` | [Miami YTRadio](https://github.com/tepaseointenso/miami-ytradio/releases) v2.0 (`miami-ytradio.elf`) |
 
 ## Uso rápido
 
-1. Con GTA VI **cerrado**, envía solo `gta6fm-todo-en-uno.elf` al cargador de ELF.
+1. Con GTA VI **cerrado**, envía solo `TODO-EN-UNO-V2.elf` al cargador de ELF.
 2. Espera los avisos y abre GTA VI.
 3. Leonida se abre con **R3 + Derecha**. En la rueda de radio aparece la emisora de **Miami YTRadio**. Todos los botones: [Controles del mando](#controles-del-mando).
 
@@ -62,7 +62,7 @@ Ajustes, botones y avisos sobre Leonida (Weather fix, 120 Hz, FPS): [SPOTIFY_SET
 
 | Parte | Cómo se activa |
 |---|---|
-| Todo (ps5debug-NG → generador → Leonida → Miami YTRadio, y Spotless) | Con GTA VI **cerrado**, envía `gta6fm-todo-en-uno.elf` y espera los avisos; luego abre el juego |
+| Todo (ps5debug-NG → generador → Leonida → Miami YTRadio, y Spotless) | Con GTA VI **cerrado**, envía `TODO-EN-UNO-V2.elf` y espera los avisos; luego abre el juego |
 | Cada parte por separado | En `/data/gta6-fm/radio.txt`: `ps5debug=0`, `framegen=0`, `leonida=0` o `ytradio=0` deja de lanzarla. Con `ytradio=0` vuelve la radio propia de GTA6-FM (música local y radios por internet, sin emisora Spotify) |
 | Spotify | Spotless lo prepara solo al enviar el ELF. Luego abre la app de Spotify de la PS5 y entra. `spotless=0` en `radio.txt` lo desactiva |
 | Elegir música de YouTube Music | Desde el móvil: `http://IP-de-la-PS5:9201` |
@@ -80,7 +80,7 @@ Con la rueda de radio abierta sobre la emisora de Miami YTRadio:
 
 Más detalles en el [README de Miami YTRadio](https://github.com/tepaseointenso/miami-ytradio).
 
-### Generador de cuadros (Frame Gen global ligero17)
+### Generador de cuadros (Frame Gen global ligero16)
 
 | Combinación | Qué hace |
 |---|---|

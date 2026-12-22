@@ -124,10 +124,10 @@ Leonida necesita ps5debug. Si ps5debug ya está en marcha, no se lanza otra vez.
 
 ### Solo Leonida aplica parches
 
-Con `leonida=1`, GTA6-FM crea `/data/gta6-fm/leonida-patches` y el generador incluido deja de aplicar sus
-parches del juego, sus XML y sus perfiles de resolución. Solo conserva lo que necesita para funcionar
-(`gpumem`, `fx-lifetime` y, en PS5 Pro, los de PSSR). Con `leonida=0` vuelve a aplicar los suyos.
-`extra/framegen.elf` es framegen-next con el cambio de `extra/framegen-menu.patch`.
+El generador incluido (Frame Gen global ligero16) solo aplica un parche a GTA VI: "memoria de GPU -1 GiB" en PS5
+base, el que necesita para funcionar. Todos los demás parches del juego son de Leonida. Con el cambio de
+`extra/framegen-global.patch`, en GTA VI el generador no pone su bloque de memoria en la zona 0xE7C0000-0xE7C8000,
+donde Leonida y Miami YTRadio guardan sus datos.
 
 En "VI-Patches" de Leonida:
 - Activa **Close game fix** (antes lo ponía el generador).

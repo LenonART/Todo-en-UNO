@@ -1,0 +1,13 @@
+--- a/native/global/glob_core.c	2026-12-22 02:34:27.728685840 -0500
++++ b/native/global/glob_core.c	2026-12-22 02:34:27.799296409 -0500
+@@ -326,6 +326,10 @@
+         glob_why = "the game image base cannot be read yet";
+         return 0;
+     }
++    /* Todo en UNO (LenonART, 2026-12-22): in GTA VI the .bss tail 0xe7c0000..0xe7c8000 is where Leonida (0xe7c7e80)
++     * and Miami YTRadio (0xe7c54e8) keep their state - never put our block there. */
++    if (g_nused == 0 && strcmp(g_title, "PPSA38500") == 0)
++        g_used[g_nused++] = (struct part){base + 0xe7c0000u, base + 0xe7c8000u};
+     static struct part parts[256];
+     static uint8_t buf[CHUNK];
+     const int np = image_pparts(pid, base, 2, parts, 256);

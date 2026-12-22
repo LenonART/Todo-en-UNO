@@ -13,7 +13,7 @@
 
 - **Miami YTRadio**: la radio. Pone YouTube Music en la rueda de radio del juego.
 - **Spotless**: deja iniciar sesión en la app nativa de Spotify de la PS5 sin PSN. Spotify suena desde su propia app, no desde la rueda (su audio no se puede pasar a la radio y la emisora solo serviría con Premium).
-- **ps5debug-NG**, **Frame Gen NEXT** (generador de cuadros) y **Leonida Menu**, lanzados en orden: ps5debug → generador → Leonida → YTRadio.
+- **ps5debug-NG**, **Frame Gen global ligero16** (generador de cuadros LSFG) y **Leonida Menu**, lanzados en orden: ps5debug → generador → Leonida → YTRadio.
 - **Sin choques de memoria**: cada parte usa su propia zona del juego, y cuando Leonida está activo solo Leonida aplica parches del juego.
 
 Nada modifica los archivos del juego: todo vive en memoria y desaparece al reiniciar.
@@ -23,8 +23,7 @@ Nada modifica los archivos del juego: todo vive en memoria y desaparece al reini
 | Ruta | Contenido |
 |---|---|
 | `src/` | Código del lanzador (basado en GTA6-FM): orden de arranque, Spotless, distribución de memoria y la radio propia opcional |
-| `extra/framegen-menu.patch` | Cambio al generador para que solo Leonida aplique parches |
-| `tools/fgpatch.py` | Script que aplica ese cambio al código del generador |
+| `extra/framegen-global.patch` | Cambio al generador global para que en GTA VI no use la memoria de Leonida y YTRadio |
 | `spotify_bridge.py` | Puente opcional en el PC para la emisora Spotify (solo en `gta6fm.elf`, el build sin todo en uno) |
 | `SPOTIFY_SETUP_ES.md` | Guía de la emisora Spotify de `gta6fm.elf`, el todo en uno y Leonida |
 | `docs/README_GTA6-FM_original.md` | README del proyecto GTA6-FM en el que se basa |
@@ -44,8 +43,8 @@ Para `make todo`, pon en `extra/`:
 
 | Archivo | De dónde sale |
 |---|---|
-| `extra/ps5debug.elf` | [ps5debug-NG](https://github.com/Pharaoh2k/ps5debug-NG/releases) 1.3.3 |
-| `extra/framegen.elf` | [ps5-mvfg-next](https://github.com/LenonART/ps5-mvfg-next) compilado con `extra/framegen-menu.patch` |
+| `extra/ps5debug.elf` | [ps5debug-NG](https://github.com/Pharaoh2k/ps5debug-NG/releases) 1.3.3 (variante offline) |
+| `extra/framegen.elf` | `ps5-fg-global` (ligero16) de [ps5-mvfg-next](https://github.com/LenonART/ps5-mvfg-next), compilado con `extra/framegen-global.patch` |
 | `extra/leonida.elf` | Leonida Menu v0.7 (`LeonidaLoader_v0.7.elf`) |
 | `extra/ytradio.elf` | [Miami YTRadio](https://github.com/tepaseointenso/miami-ytradio/releases) v2.0 (`miami-ytradio.elf`) |
 
@@ -81,7 +80,7 @@ Con la rueda de radio abierta sobre la emisora de Miami YTRadio:
 
 Más detalles en el [README de Miami YTRadio](https://github.com/tepaseointenso/miami-ytradio).
 
-### Generador de cuadros (Frame Gen NEXT)
+### Generador de cuadros (Frame Gen global ligero16)
 
 | Combinación | Qué hace |
 |---|---|
@@ -114,7 +113,9 @@ Todo en UNO es de **LenonART**: el lanzador todo en uno con YouTube Music como r
 | [Spotless](https://github.com/abhi245y/spotless) | **abhi245y** | Inicio de sesión de la app de Spotify sin PSN (incluido sin cambios en `src/third_party/spotless`) | GPL-3.0 |
 | [ps5debug-NG](https://github.com/Pharaoh2k/ps5debug-NG) | **Pharaoh2k** (basado en ps5debug de **Ctn**) | Depurador que necesita Leonida | GPL-3.0 |
 | [ps5-mvfg](https://github.com/Swordpdf/ps5-mvfg) | **Sword** ([@Swordpdf](https://github.com/Swordpdf)) y colaboradores | Generador de cuadros original | GPL-3.0 |
-| [ps5-mvfg-next](https://github.com/LenonART/ps5-mvfg-next) | **LenonART** | Fork del generador (Frame Gen NEXT) | GPL-3.0 |
+| [ps5-mvfg-next](https://github.com/LenonART/ps5-mvfg-next) | **LenonART** | Fork del generador y su versión global ligera | GPL-3.0 |
+| [lsfg-vk](https://github.com/PancakeTAS/lsfg-vk) | **PancakeTAS** y colaboradores | Motor LSFG que usa el generador | GPL-3.0 |
+| Driver Vulkan para PS5 | **Mihawk-99** | Driver Vulkan (derivado de Mesa) del generador | GPL-3.0 |
 | Leonida Menu | **Equipo de Leonida** ([goodfeelings.cc](https://goodfeelings.cc)) | Menú de mods del modo historia | Ver su distribución |
 | [BearSSL](https://bearssl.org/) | **Thomas Pornin** | HTTPS para la Web API de Spotify | MIT |
 | [dr_libs](https://github.com/mackron/dr_libs) | **David Reid** | Decodificación de MP3, FLAC y WAV | Dominio público / MIT-0 |

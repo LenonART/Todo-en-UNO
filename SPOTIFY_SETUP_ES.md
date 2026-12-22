@@ -124,7 +124,7 @@ Leonida necesita ps5debug. Si ps5debug ya está en marcha, no se lanza otra vez.
 
 ### Solo Leonida aplica parches
 
-El generador incluido (Frame Gen global ligero16) solo aplica un parche a GTA VI: "memoria de GPU -1 GiB" en PS5
+El generador incluido (Frame Gen global ligero17) solo aplica un parche a GTA VI: "memoria de GPU -1 GiB" en PS5
 base, el que necesita para funcionar. Todos los demás parches del juego son de Leonida. Con el cambio de
 `extra/framegen-global.patch`, en GTA VI el generador no pone su bloque de memoria en la zona 0xE7C0000-0xE7C8000,
 donde Leonida y Miami YTRadio guardan sus datos.

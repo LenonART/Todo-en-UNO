@@ -13,7 +13,7 @@
 
 - **Miami YTRadio**: la radio. Pone YouTube Music en la rueda de radio del juego.
 - **Spotless**: deja iniciar sesión en la app nativa de Spotify de la PS5 sin PSN. Spotify suena desde su propia app, no desde la rueda (su audio no se puede pasar a la radio y la emisora solo serviría con Premium).
-- **ps5debug-NG**, **Frame Gen global ligero16** (generador de cuadros LSFG) y **Leonida Menu**, lanzados en orden: ps5debug → generador → Leonida → YTRadio.
+- **ps5debug-NG**, **Frame Gen global ligero17** (generador de cuadros LSFG) y **Leonida Menu**, lanzados en orden: ps5debug → generador → Leonida → YTRadio.
 - **Sin choques de memoria**: cada parte usa su propia zona del juego, y cuando Leonida está activo solo Leonida aplica parches del juego.
 
 Nada modifica los archivos del juego: todo vive en memoria y desaparece al reiniciar.
@@ -44,7 +44,7 @@ Para `make todo`, pon en `extra/`:
 | Archivo | De dónde sale |
 |---|---|
 | `extra/ps5debug.elf` | [ps5debug-NG](https://github.com/Pharaoh2k/ps5debug-NG/releases) 1.3.3 (variante offline) |
-| `extra/framegen.elf` | `ps5-fg-global` (ligero16) de [ps5-mvfg-next](https://github.com/LenonART/ps5-mvfg-next), compilado con `extra/framegen-global.patch` |
+| `extra/framegen.elf` | `ps5-fg-global` (ligero17) de [ps5-mvfg-next](https://github.com/LenonART/ps5-mvfg-next), compilado con `extra/framegen-global.patch` |
 | `extra/leonida.elf` | Leonida Menu v0.7 (`LeonidaLoader_v0.7.elf`) |
 | `extra/ytradio.elf` | [Miami YTRadio](https://github.com/tepaseointenso/miami-ytradio/releases) v2.0 (`miami-ytradio.elf`) |
 
@@ -80,7 +80,7 @@ Con la rueda de radio abierta sobre la emisora de Miami YTRadio:
 
 Más detalles en el [README de Miami YTRadio](https://github.com/tepaseointenso/miami-ytradio).
 
-### Generador de cuadros (Frame Gen global ligero16)
+### Generador de cuadros (Frame Gen global ligero17)
 
 | Combinación | Qué hace |
 |---|---|

@@ -103,7 +103,7 @@ No tiene combinaciones: corre en segundo plano (puerto 744) porque Leonida lo ne
 
 ## Créditos
 
-Todo en UNO es de **LenonART**: el lanzador todo en uno con YouTube Music como radio, la emisora Spotify de `gta6fm.elf`, el puente, la distribución de memoria compartida y el cambio al generador. Cada pieza que incluye o en la que se apoya es de su autor:
+Todo en UNO es de **LenonART**: el lanzador todo en uno con YouTube Music como radio, la emisora Spotify de `gta6fm.elf`, el puente, la distribución de memoria compartida y el generador de cuadros (Frame Gen global ligero16 y Frame Gen NEXT). Cada pieza que incluye o en la que se apoya es de su autor:
 
 | Proyecto | Autor | Qué aporta | Licencia |
 |---|---|---|---|
@@ -112,10 +112,7 @@ Todo en UNO es de **LenonART**: el lanzador todo en uno con YouTube Music como r
 | [Miami YTRadio](https://github.com/tepaseointenso/miami-ytradio) | **tepaseointenso** | La radio: YouTube Music en la rueda (incluido sin cambios, `extra/ytradio.elf`) | GPL-3.0 |
 | [Spotless](https://github.com/abhi245y/spotless) | **abhi245y** | Inicio de sesión de la app de Spotify sin PSN (incluido sin cambios en `src/third_party/spotless`) | GPL-3.0 |
 | [ps5debug-NG](https://github.com/Pharaoh2k/ps5debug-NG) | **Pharaoh2k** (basado en ps5debug de **Ctn**) | Depurador que necesita Leonida | GPL-3.0 |
-| [ps5-mvfg](https://github.com/Swordpdf/ps5-mvfg) | **Sword** ([@Swordpdf](https://github.com/Swordpdf)) y colaboradores | Generador de cuadros original | GPL-3.0 |
-| [ps5-mvfg-next](https://github.com/LenonART/ps5-mvfg-next) | **LenonART** | Fork del generador y su versión global ligera | GPL-3.0 |
-| [lsfg-vk](https://github.com/PancakeTAS/lsfg-vk) | **PancakeTAS** y colaboradores | Motor LSFG que usa el generador | GPL-3.0 |
-| Driver Vulkan para PS5 | **Mihawk-99** | Driver Vulkan (derivado de Mesa) del generador | GPL-3.0 |
+| [Frame Gen global / Frame Gen NEXT](https://github.com/LenonART/ps5-mvfg-next) | **LenonART** | El generador de cuadros (`extra/framegen.elf`). Se apoya en [ps5-mvfg](https://github.com/Swordpdf/ps5-mvfg) (Sword), [lsfg-vk](https://github.com/PancakeTAS/lsfg-vk) (PancakeTAS) y el driver Vulkan de Mihawk-99, todos GPL-3.0 | GPL-3.0 |
 | Leonida Menu | **Equipo de Leonida** ([goodfeelings.cc](https://goodfeelings.cc)) | Menú de mods del modo historia | Ver su distribución |
 | [BearSSL](https://bearssl.org/) | **Thomas Pornin** | HTTPS para la Web API de Spotify | MIT |
 | [dr_libs](https://github.com/mackron/dr_libs) | **David Reid** | Decodificación de MP3, FLAC y WAV | Dominio público / MIT-0 |

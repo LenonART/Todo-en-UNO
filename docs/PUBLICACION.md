@@ -55,10 +55,8 @@ ps5debug=0 · framegen=0 · leonida=0 · ytradio=0 · spotless=0
 Todo en UNO por LenonART. Cada parte es de su autor:
 • Miami YTRadio: tepaseointenso, https://github.com/tepaseointenso/miami-ytradio
 • Leonida Menu: equipo de Leonida, https://goodfeelings.cc
-• ps5-mvfg (generador de cuadros original): Sword (@Swordpdf), https://github.com/Swordpdf/ps5-mvfg
-• Frame Gen global ligero16: LenonART, https://github.com/LenonART/ps5-mvfg-next
-• lsfg-vk (motor LSFG): PancakeTAS, https://github.com/PancakeTAS/lsfg-vk
-• Driver Vulkan para PS5: Mihawk-99
+• Frame Gen global ligero16 (generador de cuadros): LenonART, https://github.com/LenonART/ps5-mvfg-next
+  (usa ps5-mvfg de Sword, lsfg-vk de PancakeTAS y el driver Vulkan de Mihawk-99)
 • ps5debug-NG: Pharaoh2k (basado en ps5debug de Ctn), https://github.com/Pharaoh2k/ps5debug-NG
 • Spotless: abhi245y, https://github.com/abhi245y/spotless
 • VI-Patch: ZiZc3, https://github.com/ZiZc3/VI-Patch
@@ -101,7 +99,7 @@ Un solo ELF y arranca todo:
 
 ⚙️ ¿No quieres alguna parte? En /data/gta6-fm/radio.txt pon ps5debug=0, framegen=0, leonida=0, ytradio=0 o spotless=0
 
-🙏 Créditos: Miami YTRadio (tepaseointenso) · Leonida Menu (equipo de Leonida, goodfeelings.cc) · ps5-mvfg (Sword @Swordpdf) · lsfg-vk (PancakeTAS) · driver Vulkan (Mihawk-99) · ps5debug-NG (Pharaoh2k, basado en Ctn) · Spotless (abhi245y) · VI-Patch (ZiZc3) · GTA6-FM (autor original) · PS5 Payload SDK (John Tornblom). Todo en UNO por LenonART.
+🙏 Créditos: Miami YTRadio (tepaseointenso) · Leonida Menu (equipo de Leonida, goodfeelings.cc) · Frame Gen global (LenonART) · ps5debug-NG (Pharaoh2k, basado en Ctn) · Spotless (abhi245y) · VI-Patch (ZiZc3) · GTA6-FM (autor original) · PS5 Payload SDK (John Tornblom). Todo en UNO por LenonART.
 
 ⚠️ Proyecto de aficionado, sin relación con Rockstar, Take-Two, Sony, Google ni Spotify. Úsalo en tu consola y con tu copia del juego.
 

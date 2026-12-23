@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/img/portada.webp" alt="Todo en UNO" width="600"></p>
+
 <h1 align="center">Todo en UNO</h1>
 
 <p align="center">

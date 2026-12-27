@@ -11,6 +11,8 @@
 
 ## Qué es
 
+> **Compatibilidad:** funciona en todos los firmwares. Lo único que aún no está del todo soportado es **Miami YTRadio versión 3**.
+
 **Todo en UNO** reúne en un solo payload todo lo que uso con GTA VI (PPSA38500 v01.002.001):
 
 - **Miami YTRadio**: la radio. Pone YouTube Music en la rueda de radio del juego.

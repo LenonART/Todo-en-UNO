@@ -11,7 +11,17 @@
 
 ## Qué es
 
-> **Compatibilidad:** funciona en todos los firmwares. Lo único que aún no está del todo soportado es **Miami YTRadio versión 3**.
+## Soporte
+
+Funciona en **todos los firmwares** de PS5 con jailbreak.
+
+| Parte | GTA VI 01.002.001 | GTA VI 01.003.001 |
+|---|---|---|
+| ps5debug-NG | ✅ Sí | ✅ Sí |
+| Frame Gen NEXT (generador de cuadros) | ✅ Sí | ✅ Sí |
+| Mod Menu | ✅ Sí | ✅ Sí |
+| Spotless | ✅ Sí | ✅ Sí |
+| Miami YTRadio (v3) | ✅ Sí | ⚠️ No del todo soportado |
 
 **Todo en UNO** reúne en un solo payload todo lo que uso con GTA VI (PPSA38500 v01.002.001):
 

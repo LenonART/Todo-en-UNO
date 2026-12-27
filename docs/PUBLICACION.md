@@ -11,14 +11,15 @@ Un solo payload para GTA VI (PPSA38500 v01.002.001) en PS5 con jailbreak. Envía
 🔥 QUÉ TRAE
 • Miami YTRadio: YouTube Music en la rueda de radio del juego
 • Frame Gen global ligero16: nuevo generador de cuadros LSFG, más ligero
-• Leonida Menu v0.7: menú de mods del modo historia
+• Leonida Menu v0.7.1 en español: menú de mods del modo historia
 • ps5debug-NG 1.3.3 (offline): lo necesita Leonida
 • Spotless: inicia sesión en la app de Spotify de la PS5 sin PSN
 
 🆕 CAMBIOS DE ESTA VERSIÓN
 • La radio ahora es YouTube Music (Miami YTRadio), dentro del mismo ELF
 • Fuera la emisora Spotify: su audio no se puede pasar a la radio y solo serviría con Premium. Spotify se usa desde su app nativa, gracias a Spotless
-• Actualizado a Leonida Menu v0.7
+• Actualizado a Leonida Menu v0.7.1, con la traducción al español incluida (se instala sola)
+• Se envía una sola vez: al cerrar el juego, se prepara solo para la siguiente partida (sin reenviar el ELF ni kernel panics)
 • Memoria reorganizada: cada parte en su propia zona, sin choques
 • Si Leonida está activo, solo Leonida aplica parches al juego
 • Cada parte se puede apagar en /data/gta6-fm/radio.txt
@@ -38,7 +39,7 @@ Radio (Miami YTRadio), con la rueda de radio abierta en su emisora:
 Generador de cuadros (Frame Gen global ligero16):
 • L1 + R1 + panel táctil: abre o cierra su menú
 
-Leonida Menu v0.7:
+Leonida Menu v0.7.1:
 • R3 + Derecha (cruceta): abre el menú (modo historia)
 • L2 + R2 + Triángulo: VI2GETHER (experimental)
 
@@ -79,14 +80,15 @@ Proyecto de aficionado, sin relación con Rockstar Games, Take-Two, Sony, Google
 Un solo ELF y arranca todo:
 ✅ YouTube Music en la radio del juego (Miami YTRadio)
 ✅ Generador de cuadros (Frame Gen global ligero16)
-✅ Leonida Menu v0.7
+✅ Leonida Menu v0.7.1 en español
 ✅ ps5debug-NG
 ✅ Spotify nativo en la PS5 sin PSN (Spotless)
 
 🆕 Novedades
 • La radio ahora es YouTube Music
 • Fuera la emisora Spotify (solo servía con Premium y su audio no llega a la radio). Spotify se usa desde su app
-• Leonida actualizado a v0.7
+• Leonida actualizado a v0.7.1, ya traducido al español
+• Un solo envío: si cierras el juego, no hay que volver a mandar el ELF
 • Sin choques de memoria: solo Leonida aplica parches al juego
 
 ▶️ Uso: con GTA VI cerrado, envía TODO-EN-UNO-V2.elf al puerto 9021, espera los avisos y abre el juego.

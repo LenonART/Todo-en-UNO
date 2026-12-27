@@ -1,0 +1,578 @@
+{
+  "textos": {
+    "cabecera": "Mod Menu",
+    "direccion": "Mod Menu",
+    "pie": "Support: LenonART",
+    "version": "",
+    "aviso_carga": "~BLIP_EMOJI_FIRE~ ~b~Mod Menu~b~ loaded~n~Open it with {botones}~n~~COLOR_GREY~Support: LenonART"
+  },
+  "textos_es": {
+    "cabecera": "Mod Menu",
+    "direccion": "Mod Menu",
+    "pie": "Soporte: LenonART",
+    "version": "",
+    "aviso_carga": "~BLIP_EMOJI_FIRE~ ~b~Mod Menu~b~ cargado~n~Ábrelo con {botones}~n~~COLOR_GREY~Soporte: LenonART"
+  },
+  "abrir": ["R3", "DERECHA"],
+  "diseno": {
+    "lado": "izquierda",
+    "esquinas": 40,
+    "degradado": ["#D81B84", "#4B1FA6"],
+    "degradado_cabecera": 100,
+    "degradado_pie": 100,
+    "degradado_seleccion": 45,
+    "opacidad": 92,
+    "opacidad_desenfoque": 60,
+    "brillo": "#FF4FB0",
+    "titulo_pagina": "izquierda",
+    "tamano_cabecera": 97,
+    "fuente_cabecera": 25,
+    "fuente_pie": 30,
+    "fuente_opciones": 30,
+    "fondo": "#120A1E",
+    "control_fondo": "#2E1D47",
+    "control_relleno": "#8A5BD6",
+    "control_activo": "#F5EDFF",
+    "control_detalle": "#D81B84",
+    "texto_cabecera": "#FFFFFF",
+    "texto_titulo": "#FFD6EE",
+    "texto_filas": "#F3ECFF",
+    "texto_valores": "#FFB8DE",
+    "texto_pie": "#FFFFFF",
+    "texto_detalle": "#E46BB4"
+  },
+  "emotes": [
+    {
+      "titulo": "Hip-hop",
+      "titulo_es": "Hip-hop",
+      "filas": [
+        {"nombre": "Hip-hop, wild", "nombre_es": "Hip-hop a tope", "escenario": "stand_dance_hiphop_high"},
+        {"nombre": "Hip-hop", "nombre_es": "Hip-hop", "escenario": "stand_dance_hiphop_med"},
+        {"nombre": "Hip-hop, calm", "nombre_es": "Hip-hop suave", "escenario": "stand_dance_hiphop_low"},
+        {"nombre": "Hip-hop sway, max", "nombre_es": "Hip-hop sensual al máximo", "escenario": "stand_dance_hiphop_sexy_max"},
+        {"nombre": "Hip-hop sway, wild", "nombre_es": "Hip-hop sensual a tope", "escenario": "stand_dance_hiphop_sexy_high"},
+        {"nombre": "Hip-hop sway", "nombre_es": "Hip-hop sensual", "escenario": "stand_dance_hiphop_sexy_med"},
+        {"nombre": "Hip-hop sway, slow", "nombre_es": "Hip-hop sensual lento", "escenario": "stand_dance_hiphop_sexy_low"},
+        {"nombre": "Hip-hop, awkward", "nombre_es": "Hip-hop torpe", "escenario": "stand_dance_hiphop_cringe_med"}
+      ]
+    },
+    {
+      "titulo": "Techno",
+      "titulo_es": "Techno",
+      "filas": [
+        {"nombre": "Techno, max", "nombre_es": "Techno al máximo", "escenario": "stand_dance_techno_max"},
+        {"nombre": "Techno, wild", "nombre_es": "Techno a tope", "escenario": "stand_dance_techno_high"},
+        {"nombre": "Techno", "nombre_es": "Techno", "escenario": "stand_dance_techno_med"},
+        {"nombre": "Techno, calm", "nombre_es": "Techno suave", "escenario": "stand_dance_techno_low"},
+        {"nombre": "Hands up, max", "nombre_es": "Manos arriba al máximo", "escenario": "stand_dance_techno_handsinair_max"},
+        {"nombre": "Hands up, wild", "nombre_es": "Manos arriba a tope", "escenario": "stand_dance_techno_handsinair_high"},
+        {"nombre": "Hands up", "nombre_es": "Manos arriba", "escenario": "stand_dance_techno_handsinair_med"},
+        {"nombre": "Hands up, calm", "nombre_es": "Manos arriba suave", "escenario": "stand_dance_techno_handsinair_low"},
+        {"nombre": "Techno sway, max", "nombre_es": "Techno sensual al máximo", "escenario": "stand_dance_techno_sexy_max"},
+        {"nombre": "Techno sway, wild", "nombre_es": "Techno sensual a tope", "escenario": "stand_dance_techno_sexy_high"},
+        {"nombre": "Techno sway", "nombre_es": "Techno sensual", "escenario": "stand_dance_techno_sexy_med"},
+        {"nombre": "Techno sway, slow", "nombre_es": "Techno sensual lento", "escenario": "stand_dance_techno_sexy_low"},
+        {"nombre": "Techno, awkward max", "nombre_es": "Techno torpe al máximo", "escenario": "stand_dance_techno_cringe_max"},
+        {"nombre": "Techno, awkward wild", "nombre_es": "Techno torpe a tope", "escenario": "stand_dance_techno_cringe_high"},
+        {"nombre": "Techno, awkward", "nombre_es": "Techno torpe", "escenario": "stand_dance_techno_cringe_med"}
+      ]
+    },
+    {
+      "titulo": "Rock",
+      "titulo_es": "Rock",
+      "filas": [
+        {"nombre": "Rock, max", "nombre_es": "Rock al máximo", "escenario": "stand_dance_rock_max"},
+        {"nombre": "Rock, wild", "nombre_es": "Rock a tope", "escenario": "stand_dance_rock_high"},
+        {"nombre": "Rock", "nombre_es": "Rock", "escenario": "stand_dance_rock_med"},
+        {"nombre": "Rock, calm", "nombre_es": "Rock suave", "escenario": "stand_dance_rock_low"},
+        {"nombre": "Rock sway, max", "nombre_es": "Rock sensual al máximo", "escenario": "stand_dance_rock_sexy_max"},
+        {"nombre": "Rock sway, wild", "nombre_es": "Rock sensual a tope", "escenario": "stand_dance_rock_sexy_high"},
+        {"nombre": "Rock sway", "nombre_es": "Rock sensual", "escenario": "stand_dance_rock_sexy_med"},
+        {"nombre": "Rock sway, slow", "nombre_es": "Rock sensual lento", "escenario": "stand_dance_rock_sexy_low"}
+      ]
+    },
+    {
+      "titulo": "Latin & twerk",
+      "titulo_es": "Latino y twerk",
+      "filas": [
+        {"nombre": "Latin, wild", "nombre_es": "Latino a tope", "escenario": "stand_dance_latin_high"},
+        {"nombre": "Latin", "nombre_es": "Latino", "escenario": "stand_dance_latin_med"},
+        {"nombre": "Latin, calm", "nombre_es": "Latino suave", "escenario": "stand_dance_latin_low"},
+        {"nombre": "Latin sway, wild", "nombre_es": "Latino sensual a tope", "escenario": "stand_dance_latin_sexy_high"},
+        {"nombre": "Latin sway, slow", "nombre_es": "Latino sensual lento", "escenario": "stand_dance_latin_sexy_low"},
+        {"nombre": "Latin, hands up", "nombre_es": "Latino con manos arriba", "escenario": "stand_dance_latin_sexy_handsinair_high"},
+        {"nombre": "Twerk", "nombre_es": "Twerk", "escenario": "stand_dance_twerk"},
+        {"nombre": "Twerk on stage", "nombre_es": "Twerk en el escenario", "escenario": "lean_stage_dance_twerk"},
+        {"nombre": "Drunk dance", "nombre_es": "Baile borracho", "escenario": "stand_dance_drunk_med"},
+        {"nombre": "Dancer waiting", "nombre_es": "Bailarina esperando", "escenario": "stand_dance_sexy_waiting_dancer"}
+      ]
+    },
+    {
+      "titulo": "Gestures",
+      "titulo_es": "Gestos",
+      "filas": [
+        {"nombre": "Cheer", "nombre_es": "Animar", "escenario": "stand_cheer"},
+        {"nombre": "Flirty", "nombre_es": "Coqueto", "escenario": "stand_flirty"},
+        {"nombre": "Arms crossed", "nombre_es": "Brazos cruzados", "escenario": "stand_armscrossed"},
+        {"nombre": "Arms crossed, tough", "nombre_es": "Brazos cruzados de barrio", "escenario": "stand_armscrossed_gangvibe"},
+        {"nombre": "Tough pose", "nombre_es": "Pose de barrio", "escenario": "stand_generic_gangvibe"},
+        {"nombre": "Stressed", "nombre_es": "Estresado", "escenario": "stand_stressed"},
+        {"nombre": "Exhausted", "nombre_es": "Agotado", "escenario": "stand_exhausted"},
+        {"nombre": "Feeling ill", "nombre_es": "Mareado", "escenario": "stand_ill"},
+        {"nombre": "Restless", "nombre_es": "Inquieto", "escenario": "stand_tweak"},
+        {"nombre": "Wait", "nombre_es": "Esperar", "escenario": "stand_wait"},
+        {"nombre": "Take a photo", "nombre_es": "Hacer una foto", "escenario": "stand_camera_takephoto"},
+        {"nombre": "Mirror selfie", "nombre_es": "Selfi en el espejo", "escenario": "stand_mirror_selfie"},
+        {"nombre": "Sun lotion", "nombre_es": "Crema solar", "escenario": "stand_applysuntanlotion"},
+        {"nombre": "Eat", "nombre_es": "Comer", "escenario": "stand_eat_handheldfood"},
+        {"nombre": "Protein shake", "nombre_es": "Batido de proteínas", "escenario": "stand_proteinshake"},
+        {"nombre": "Throw up", "nombre_es": "Vomitar", "escenario": "kneel_vomit_drunk"}
+      ]
+    },
+    {
+      "titulo": "Fitness",
+      "titulo_es": "Ejercicio",
+      "filas": [
+        {"nombre": "Stretch", "nombre_es": "Estirar", "escenario": "stand_stretch"},
+        {"nombre": "Stretch arms", "nombre_es": "Estirar los brazos", "escenario": "stand_stretch_arms"},
+        {"nombre": "Squats", "nombre_es": "Sentadillas", "escenario": "stand_squats"},
+        {"nombre": "Burpees", "nombre_es": "Burpees", "escenario": "stand_burpee"},
+        {"nombre": "Push-ups", "nombre_es": "Flexiones", "escenario": "kneel_pushups_ground"},
+        {"nombre": "Sit-ups", "nombre_es": "Abdominales", "escenario": "lying_ground_situps"},
+        {"nombre": "Plank", "nombre_es": "Plancha", "escenario": "lying_plank"},
+        {"nombre": "Bicycle crunches", "nombre_es": "Abdominales de bicicleta", "escenario": "lying_ground_bicyclecrunches"},
+        {"nombre": "Hip thrusts", "nombre_es": "Elevación de cadera", "escenario": "lying_ground_hipthrusts"},
+        {"nombre": "Lateral raises", "nombre_es": "Elevaciones laterales", "escenario": "stand_lateralraises"},
+        {"nombre": "Yoga", "nombre_es": "Yoga", "escenario": "sit_ground_yoga"},
+        {"nombre": "Meditate", "nombre_es": "Meditar", "escenario": "sit_ground_meditate"}
+      ]
+    },
+    {
+      "titulo": "Relax",
+      "titulo_es": "Relax",
+      "filas": [
+        {"nombre": "Sit down", "nombre_es": "Sentarse en el suelo", "escenario": "sit_ground"},
+        {"nombre": "Bored", "nombre_es": "Aburrido", "escenario": "sit_ground_bored"},
+        {"nombre": "Down", "nombre_es": "Deprimido", "escenario": "sit_ground_depressed"},
+        {"nombre": "Lie down", "nombre_es": "Tumbarse", "escenario": "lying_ground_onback"},
+        {"nombre": "Sunbathe face up", "nombre_es": "Tomar el sol boca arriba", "escenario": "lying_ground_sunbathe_faceup"},
+        {"nombre": "Sunbathe face down", "nombre_es": "Tomar el sol boca abajo", "escenario": "lying_ground_sunbathe_facedown"},
+        {"nombre": "Passed out", "nombre_es": "Desmayado", "escenario": "lying_ground_passedout"}
+      ]
+    }
+  ],
+  "paginas": [
+    {
+      "pagina": "principal",
+      "titulo": "Main Menu",
+      "titulo_es": "Menú principal",
+      "filas": [
+        {"id": "principal.self_menu", "nombre": "Self Menu", "nombre_es": "Menú del jugador", "tipo": "submenu", "abre": "self"},
+        {"id": "principal.stats_menu", "nombre": "Stats Menu", "nombre_es": "Menú de estadísticas", "tipo": "submenu", "abre": "stats"},
+        {"id": "principal.wanted_level_menu", "nombre": "Wanted Level Menu", "nombre_es": "Menú de búsqueda policial", "tipo": "submenu", "abre": "wanted"},
+        {"id": "principal.teleport_menu", "nombre": "Teleport Menu", "nombre_es": "Menú de teletransporte", "tipo": "submenu", "abre": "teleport"},
+        {"id": "principal.player_model_menu", "nombre": "Player Model Menu", "nombre_es": "Menú de personaje", "tipo": "submenu", "abre": "player_model"},
+        {"id": "principal.vehicle_menu", "nombre": "Vehicle Menu", "nombre_es": "Menú de vehículos", "tipo": "submenu", "abre": "vehicle"},
+        {"id": "principal.weapon_menu", "nombre": "Weapon Menu", "nombre_es": "Menú de armas", "tipo": "submenu", "abre": "weapon"},
+        {"id": "principal.world_menu", "nombre": "World Menu", "nombre_es": "Menú del mundo", "tipo": "submenu", "abre": "world"},
+        {"id": "principal.misc_menu", "nombre": "Misc Menu", "nombre_es": "Menú de extras", "tipo": "submenu", "abre": "misc"},
+        {"id": "principal.emotes", "nombre": "Emotes", "nombre_es": "Emotes", "tipo": "submenu"},
+        {"id": "principal.idioma", "nombre": "Language", "nombre_es": "Idioma", "tipo": "lista", "inicial": "Español", "valores": ["English", "Español"], "valores_es": ["English", "Español"]},
+        {"id": "principal.debug_menu", "nombre": "Debug Menu", "nombre_es": "Menú de depuración", "tipo": "submenu", "visible": false, "abre": "debug"}
+      ]
+    },
+    {
+      "pagina": "self",
+      "titulo": "Self Menu",
+      "titulo_es": "Menú del jugador",
+      "filas": [
+        {"id": "self.health", "nombre": "Health", "nombre_es": "Salud", "tipo": "titulo"},
+        {"id": "self.god_mode", "nombre": "God mode", "nombre_es": "Modo dios", "tipo": "interruptor", "inicial": false},
+        {"id": "self.infinite_health_ragdoll", "nombre": "Infinite health (ragdoll)", "nombre_es": "Salud infinita (con caídas)", "tipo": "interruptor", "inicial": false},
+        {"id": "self.no_ragdoll", "nombre": "No ragdoll", "nombre_es": "Sin caídas", "tipo": "interruptor", "inicial": false},
+        {"id": "self.infinite_breath", "nombre": "Infinite breath", "nombre_es": "Aire infinito", "tipo": "interruptor", "inicial": false},
+        {"id": "self.full_heal", "nombre": "Full heal", "nombre_es": "Curación completa", "tipo": "accion"},
+        {"id": "self.refill_armour", "nombre": "Refill armour", "nombre_es": "Rellenar blindaje", "tipo": "accion"},
+        {"id": "self.stamina", "nombre": "Stamina", "nombre_es": "Resistencia", "tipo": "titulo"},
+        {"id": "self.infinite_stamina", "nombre": "Infinite stamina", "nombre_es": "Resistencia infinita", "tipo": "interruptor", "inicial": false},
+        {"id": "self.infinite_focus", "nombre": "Infinite focus", "nombre_es": "Concentración infinita", "tipo": "interruptor", "inicial": false},
+        {"id": "self.body", "nombre": "Body", "nombre_es": "Cuerpo", "tipo": "titulo"},
+        {"id": "self.clean_player", "nombre": "Clean player", "nombre_es": "Limpiar jugador", "tipo": "accion"},
+        {"id": "self.lock_sweat", "nombre": "Lock sweat", "nombre_es": "Bloquear sudor", "tipo": "interruptor", "inicial": false},
+        {"id": "self.sweat", "nombre": "Sweat (%)", "nombre_es": "Sudor (%)", "tipo": "numero", "inicial": 0, "min": 0, "max": 100, "paso": 10},
+        {"id": "self.wanted", "nombre": "Wanted", "nombre_es": "Búsqueda", "tipo": "titulo"},
+        {"id": "self.everyone_ignores_you", "nombre": "Everyone ignores you", "nombre_es": "Todos te ignoran", "tipo": "interruptor", "inicial": false},
+        {"id": "self.movement", "nombre": "Movement", "nombre_es": "Movimiento", "tipo": "titulo"},
+        {"id": "self.super_jump", "nombre": "Super jump", "nombre_es": "Supersalto", "tipo": "interruptor", "inicial": false},
+        {"id": "self.jump_height", "nombre": "Jump height", "nombre_es": "Altura de salto", "tipo": "numero", "inicial": 5, "min": 1, "max": 10, "paso": 1},
+        {"id": "self.super_run", "nombre": "Super run", "nombre_es": "Supercarrera", "tipo": "interruptor", "inicial": false},
+        {"id": "self.run_speed", "nombre": "Run speed", "nombre_es": "Velocidad al correr", "tipo": "lista", "inicial": "x3", "valores": [ "x2", "x3", "x4", "x5" ], "valores_es": [ "x2", "x3", "x4", "x5" ]},
+        {"id": "self.invisible", "nombre": "Invisible", "nombre_es": "Invisible", "tipo": "interruptor", "inicial": false},
+        {"id": "self.slow_motion", "nombre": "Slow motion", "nombre_es": "Cámara lenta", "tipo": "lista", "inicial": "Off", "valores": [ "Off", "75%", "50%", "25%" ], "valores_es": [ "No", "75%", "50%", "25%" ]},
+        {"id": "self.no_clip_l1_r1_down_up_l3_fast", "nombre": "No clip (L1/R1 down/up, L3 fast)", "nombre_es": "Atravesar todo (L1/R1, L3 rápido)", "tipo": "interruptor", "inicial": false},
+        {"id": "self.no_clip_speed", "nombre": "No clip speed", "nombre_es": "Velocidad al atravesar", "tipo": "lista", "inicial": "Normal", "valores": [ "Slow", "Normal", "Fast", "Very fast", "Max" ], "valores_es": [ "Lenta", "Normal", "Rápida", "Muy rápida", "Máxima" ]},
+        {"id": "self.forcefield", "nombre": "Forcefield", "nombre_es": "Campo de fuerza", "tipo": "titulo"},
+        {"id": "self.forcefield_2", "nombre": "Forcefield", "nombre_es": "Campo de fuerza", "tipo": "lista", "inicial": "Off", "valores": [ "Off", "Push", "Destroy", "Push + Destroy" ], "valores_es": [ "No", "Empujar", "Destruir", "Empujar + destruir" ]}
+      ]
+    },
+    {
+      "pagina": "stats",
+      "titulo": "Stats Menu",
+      "titulo_es": "Menú de estadísticas",
+      "filas": [
+        {"id": "stats.jason_lucia", "nombre": "Jason & Lucia", "nombre_es": "Jason y Lucia", "tipo": "titulo"},
+        {"id": "stats.relationship", "nombre": "Relationship", "nombre_es": "Relación", "tipo": "lista", "valores": [ "Running on Empty", "Partners in Crime", "Crazy in Love", "Hot Together" ], "valores_es": [ "En las últimas", "Cómplices", "Locura de amor", "Pasión total" ]},
+        {"id": "stats.relationship_points", "nombre": "Relationship points", "nombre_es": "Puntos de relación", "tipo": "numero", "min": 0, "max": 100, "paso": 5},
+        {"id": "stats.lucia", "nombre": "Lucia", "nombre_es": "Lucia", "tipo": "titulo"},
+        {"id": "stats.criminal_profile", "nombre": "Criminal profile", "nombre_es": "Perfil criminal", "tipo": "lista", "valores": [ "Psychopathic", "Ruthless", "Hardened", "Professional" ], "valores_es": [ "Psicópata", "Despiadado", "Curtido", "Profesional" ]},
+        {"id": "stats.reset_profile", "nombre": "Reset profile", "nombre_es": "Restablecer perfil", "tipo": "accion"},
+        {"id": "stats.max_health", "nombre": "Max health", "nombre_es": "Salud al máximo", "tipo": "numero", "min": 0, "max": 100, "paso": 10},
+        {"id": "stats.max_stamina", "nombre": "Max stamina", "nombre_es": "Resistencia al máximo", "tipo": "numero", "min": 0, "max": 100, "paso": 10},
+        {"id": "stats.max_melee_stamina", "nombre": "Max melee stamina", "nombre_es": "Resistencia cuerpo a cuerpo al máximo", "tipo": "numero", "min": 0, "max": 100, "paso": 10},
+        {"id": "stats.max_focus", "nombre": "Max focus", "nombre_es": "Concentración al máximo", "tipo": "numero", "min": 0, "max": 100, "paso": 10},
+        {"id": "stats.max_all", "nombre": "Max all", "nombre_es": "Todo al máximo", "tipo": "accion"},
+        {"id": "stats.jason", "nombre": "Jason", "nombre_es": "Jason", "tipo": "titulo"},
+        {"id": "stats.criminal_profile_2", "nombre": "Criminal profile", "nombre_es": "Perfil criminal", "tipo": "lista", "valores": [ "Psychopathic", "Ruthless", "Hardened", "Professional" ], "valores_es": [ "Psicópata", "Despiadado", "Curtido", "Profesional" ]},
+        {"id": "stats.reset_profile_2", "nombre": "Reset profile", "nombre_es": "Restablecer perfil", "tipo": "accion"},
+        {"id": "stats.max_health_2", "nombre": "Max health", "nombre_es": "Salud al máximo", "tipo": "numero", "min": 0, "max": 100, "paso": 10},
+        {"id": "stats.max_stamina_2", "nombre": "Max stamina", "nombre_es": "Resistencia al máximo", "tipo": "numero", "min": 0, "max": 100, "paso": 10},
+        {"id": "stats.max_melee_stamina_2", "nombre": "Max melee stamina", "nombre_es": "Resistencia cuerpo a cuerpo al máximo", "tipo": "numero", "min": 0, "max": 100, "paso": 10},
+        {"id": "stats.max_focus_2", "nombre": "Max focus", "nombre_es": "Concentración al máximo", "tipo": "numero", "min": 0, "max": 100, "paso": 10},
+        {"id": "stats.max_all_2", "nombre": "Max all", "nombre_es": "Todo al máximo", "tipo": "accion"},
+        {"id": "stats.money", "nombre": "Money", "nombre_es": "Dinero", "tipo": "titulo"},
+        {"id": "stats.add_cash", "nombre": "Add cash", "nombre_es": "Añadir efectivo", "tipo": "lista", "valores": [ "$1,000", "$10,000", "$100,000", "$1,000,000", "$10,000,000" ], "valores_es": [ "$1,000", "$10,000", "$100,000", "$1,000,000", "$10,000,000" ]},
+        {"id": "stats.add_bank", "nombre": "Add bank", "nombre_es": "Añadir al banco", "tipo": "lista", "valores": [ "$1,000", "$10,000", "$100,000", "$1,000,000", "$10,000,000" ], "valores_es": [ "$1,000", "$10,000", "$100,000", "$1,000,000", "$10,000,000" ]},
+        {"id": "stats.remove_cash", "nombre": "Remove cash", "nombre_es": "Quitar efectivo", "tipo": "lista", "valores": [ "$1,000", "$10,000", "$100,000", "$1,000,000", "$10,000,000" ], "valores_es": [ "$1,000", "$10,000", "$100,000", "$1,000,000", "$10,000,000" ]},
+        {"id": "stats.remove_bank", "nombre": "Remove bank", "nombre_es": "Quitar del banco", "tipo": "lista", "valores": [ "$1,000", "$10,000", "$100,000", "$1,000,000", "$10,000,000" ], "valores_es": [ "$1,000", "$10,000", "$100,000", "$1,000,000", "$10,000,000" ]}
+      ]
+    },
+    {
+      "pagina": "wanted",
+      "titulo": "Wanted Level Menu",
+      "titulo_es": "Menú de búsqueda policial",
+      "filas": [
+        {"id": "wanted.status", "nombre": "Status", "nombre_es": "Estado", "tipo": "titulo"},
+        {"id": "wanted.level", "nombre": "Level", "nombre_es": "Nivel", "tipo": "dato"},
+        {"id": "wanted.points", "nombre": "Points", "nombre_es": "Puntos", "tipo": "dato"},
+        {"id": "wanted.police", "nombre": "Police", "nombre_es": "Policía", "tipo": "dato"},
+        {"id": "wanted.stars", "nombre": "Stars", "nombre_es": "Estrellas", "tipo": "titulo"},
+        {"id": "wanted.set_wanted_stars", "nombre": "Set wanted stars", "nombre_es": "Poner estrellas", "tipo": "lista", "valores": [ "0", "1", "2", "3", "4", "5", "6" ], "valores_es": [ "0", "1", "2", "3", "4", "5", "6" ]},
+        {"id": "wanted.clear_wanted_lose_the_cops", "nombre": "Clear wanted / lose the cops", "nombre_es": "Quitar búsqueda / despistar policía", "tipo": "accion"},
+        {"id": "wanted.forget_outfit_face", "nombre": "Forget outfit & face", "nombre_es": "Olvidar ropa y cara", "tipo": "accion"},
+        {"id": "wanted.lock_wanted_level", "nombre": "Lock wanted level", "nombre_es": "Bloquear nivel de búsqueda", "tipo": "interruptor", "inicial": false},
+        {"id": "wanted.never_wanted", "nombre": "Never wanted", "nombre_es": "Nunca buscado", "tipo": "interruptor", "inicial": false},
+        {"id": "wanted.police_2", "nombre": "Police", "nombre_es": "Policía", "tipo": "titulo"},
+        {"id": "wanted.police_ignore_you", "nombre": "Police ignore you", "nombre_es": "La policía te ignora", "tipo": "interruptor", "inicial": false},
+        {"id": "wanted.crimes_add_no_stars", "nombre": "Crimes add no stars", "nombre_es": "Delitos sin estrellas", "tipo": "interruptor", "inicial": false},
+        {"id": "wanted.police_difficulty", "nombre": "Police difficulty", "nombre_es": "Dificultad de la policía", "tipo": "lista", "inicial": "Game", "valores": [ "Game", "Very easy", "Easy", "Normal", "Hard", "Very hard" ], "valores_es": [ "Del juego", "Muy fácil", "Fácil", "Normal", "Difícil", "Muy difícil" ]}
+      ]
+    },
+    {
+      "pagina": "teleport",
+      "titulo": "Teleport",
+      "titulo_es": "Teletransporte",
+      "filas": [
+        {"id": "teleport.teleport_to_waypoint", "nombre": "Teleport to waypoint", "nombre_es": "Ir a la marca del mapa", "tipo": "accion"},
+        {"id": "teleport.teleport_to_objective", "nombre": "Teleport to objective", "nombre_es": "Ir al objetivo", "tipo": "accion"},
+        {"id": "teleport.nearest_vehicle", "nombre": "Nearest vehicle", "nombre_es": "Vehículo más cercano", "tipo": "lista", "inicial": "Driver", "valores": ["Driver", "Passenger"], "valores_es": ["Conductor", "Pasajero"]},
+        {"id": "teleport.nearest_type", "nombre": "Nearest: type", "nombre_es": "Más cercano: tipo", "tipo": "lista", "inicial": "All", "valores": [ "All", "Cars", "Bikes", "Aircraft", "Boats" ], "valores_es": [ "Todos", "Coches", "Motos", "Aeronaves", "Barcos" ]},
+        {"id": "teleport.nearest_not_closer_than_m", "nombre": "Nearest: not closer than (m)", "nombre_es": "Más cercano: a más de (m)", "tipo": "numero", "inicial": 0, "min": 0, "max": 500, "paso": 10},
+        {"id": "teleport.last_used_vehicle", "nombre": "Last used vehicle", "nombre_es": "Último vehículo usado", "tipo": "lista", "inicial": "Driver", "valores": ["Driver", "Passenger"], "valores_es": ["Conductor", "Pasajero"]},
+        {"id": "teleport.personal_vehicles", "nombre": "Personal vehicles", "nombre_es": "Vehículos personales", "tipo": "submenu"},
+        {"id": "teleport.teleport_forward", "nombre": "Teleport forward", "nombre_es": "Avanzar", "tipo": "accion"},
+        {"id": "teleport.forward_distance_m", "nombre": "Forward distance (m)", "nombre_es": "Distancia de avance (m)", "tipo": "numero", "inicial": 25, "min": 5, "max": 500, "paso": 5},
+        {"id": "teleport.places", "nombre": "Places", "nombre_es": "Lugares", "tipo": "submenu"},
+        {"id": "teleport.secrets", "nombre": "Secrets", "nombre_es": "Secretos", "tipo": "submenu"},
+        {"id": "teleport.saved_position", "nombre": "Saved position", "nombre_es": "Posición guardada", "tipo": "titulo"},
+        {"id": "teleport.save_current_position", "nombre": "Save current position", "nombre_es": "Guardar posición actual", "tipo": "accion"},
+        {"id": "teleport.teleport_to_saved_position", "nombre": "Teleport to saved position", "nombre_es": "Ir a la posición guardada", "tipo": "accion"}
+      ]
+    },
+    {
+      "pagina": "player_model",
+      "titulo": "Player Model Menu",
+      "titulo_es": "Menú de personaje",
+      "filas": [
+        {"id": "player_model.model_changer", "nombre": "Model Changer", "nombre_es": "Cambiar de modelo", "tipo": "submenu"},
+        {"id": "player_model.outfit_changer", "nombre": "Outfit Changer", "nombre_es": "Cambiar de ropa", "tipo": "submenu"}
+      ]
+    },
+    {
+      "pagina": "vehicle",
+      "titulo": "Vehicle Menu",
+      "titulo_es": "Menú de vehículos",
+      "filas": [
+        {"id": "vehicle.spawn", "nombre": "Spawn", "nombre_es": "Crear vehículo", "tipo": "submenu"},
+        {"id": "vehicle.spawn_inside", "nombre": "Spawn inside", "nombre_es": "Aparecer dentro", "tipo": "interruptor", "inicial": true},
+        {"id": "vehicle.delete_previous_spawn", "nombre": "Delete previous spawn", "nombre_es": "Borrar el anterior al crear", "tipo": "interruptor", "inicial": true},
+        {"id": "vehicle.random_style", "nombre": "Random style", "nombre_es": "Estilo aleatorio", "tipo": "interruptor", "inicial": false},
+        {"id": "vehicle.spawn_customized", "nombre": "Spawn customized", "nombre_es": "Crear ya modificado", "tipo": "interruptor", "inicial": false},
+        {"id": "vehicle.delete_last_spawned", "nombre": "Delete last spawned", "nombre_es": "Borrar el último creado", "tipo": "accion"},
+        {"id": "vehicle.quick_fixes", "nombre": "Quick fixes", "nombre_es": "Arreglos rápidos", "tipo": "titulo"},
+        {"id": "vehicle.repair_vehicle", "nombre": "Repair vehicle", "nombre_es": "Reparar vehículo", "tipo": "accion"},
+        {"id": "vehicle.fix_engine", "nombre": "Fix engine", "nombre_es": "Arreglar motor", "tipo": "accion"},
+        {"id": "vehicle.refill_fuel_charger", "nombre": "Refill fuel & charger", "nombre_es": "Llenar combustible y batería", "tipo": "accion"},
+        {"id": "vehicle.flip_upright", "nombre": "Flip upright", "nombre_es": "Poner derecho", "tipo": "accion"},
+        {"id": "vehicle.protection", "nombre": "Protection", "nombre_es": "Protección", "tipo": "titulo"},
+        {"id": "vehicle.god_mode", "nombre": "God mode", "nombre_es": "Modo dios", "tipo": "interruptor", "inicial": false},
+        {"id": "vehicle.bulletproof_tyres", "nombre": "Bulletproof tyres", "nombre_es": "Ruedas antibalas", "tipo": "interruptor", "inicial": false},
+        {"id": "vehicle.remove_tracker_no_police", "nombre": "Remove tracker (no police)", "nombre_es": "Quitar rastreador (sin policía)", "tipo": "interruptor", "inicial": true},
+        {"id": "vehicle.lock_doors", "nombre": "Lock doors", "nombre_es": "Bloquear puertas", "tipo": "interruptor", "inicial": false},
+        {"id": "vehicle.auto_flip", "nombre": "Auto flip", "nombre_es": "Enderezar solo", "tipo": "interruptor", "inicial": false},
+        {"id": "vehicle.driving", "nombre": "Driving", "nombre_es": "Conducción", "tipo": "titulo"},
+        {"id": "vehicle.nitro_fire_with_l3", "nombre": "Nitro (fire with L3)", "nombre_es": "Nitro (con L3)", "tipo": "interruptor", "inicial": false},
+        {"id": "vehicle.infinite_nitro", "nombre": "Infinite nitro", "nombre_es": "Nitro infinito", "tipo": "interruptor", "inicial": false},
+        {"id": "vehicle.boost_now", "nombre": "Boost now", "nombre_es": "Acelerón ahora", "tipo": "accion"},
+        {"id": "vehicle.jump_l3", "nombre": "Jump (L3)", "nombre_es": "Saltar (L3)", "tipo": "interruptor", "inicial": false},
+        {"id": "vehicle.stick_to_ground", "nombre": "Stick to ground", "nombre_es": "Pegado al suelo", "tipo": "interruptor", "inicial": false},
+        {"id": "vehicle.drive_in_air", "nombre": "Drive in air", "nombre_es": "Conducir por el aire", "tipo": "interruptor", "inicial": false},
+        {"id": "vehicle.drive_on_water", "nombre": "Drive on water", "nombre_es": "Conducir sobre el agua", "tipo": "interruptor", "inicial": false},
+        {"id": "vehicle.tuning_look", "nombre": "Tuning & look", "nombre_es": "Modificaciones y aspecto", "tipo": "titulo"},
+        {"id": "vehicle.paint", "nombre": "Paint", "nombre_es": "Pintura", "tipo": "submenu", "abre": "paint"},
+        {"id": "vehicle.customize", "nombre": "Customize", "nombre_es": "Personalizar", "tipo": "submenu"},
+        {"id": "vehicle.handling", "nombre": "Handling", "nombre_es": "Manejo", "tipo": "submenu"},
+        {"id": "vehicle.wash", "nombre": "Wash", "nombre_es": "Lavar", "tipo": "accion"},
+        {"id": "vehicle.dirt", "nombre": "Dirt (%)", "nombre_es": "Suciedad (%)", "tipo": "numero", "min": 0, "max": 100, "paso": 10},
+        {"id": "vehicle.lights", "nombre": "Lights", "nombre_es": "Luces", "tipo": "lista", "inicial": "Auto", "valores": [ "Auto", "Off", "On" ], "valores_es": [ "Auto", "No", "Sí" ]},
+        {"id": "vehicle.open_doors", "nombre": "Open doors", "nombre_es": "Abrir puertas", "tipo": "interruptor", "inicial": false},
+        {"id": "vehicle.alarm", "nombre": "Alarm", "nombre_es": "Alarma", "tipo": "interruptor", "inicial": false},
+        {"id": "vehicle.destruction", "nombre": "Destruction", "nombre_es": "Destrucción", "tipo": "titulo"},
+        {"id": "vehicle.kill_engine", "nombre": "Kill engine", "nombre_es": "Averiar motor", "tipo": "accion"},
+        {"id": "vehicle.empty_fuel", "nombre": "Empty fuel", "nombre_es": "Vaciar combustible", "tipo": "accion"},
+        {"id": "vehicle.burst_tyres", "nombre": "Burst tyres", "nombre_es": "Reventar ruedas", "tipo": "accion"},
+        {"id": "vehicle.destroy_body", "nombre": "Destroy body", "nombre_es": "Destrozar carrocería", "tipo": "accion"},
+        {"id": "vehicle.explode_vehicle", "nombre": "Explode vehicle", "nombre_es": "Explotar vehículo", "tipo": "accion"}
+      ]
+    },
+    {
+      "pagina": "paint",
+      "titulo": "Paint",
+      "titulo_es": "Pintura",
+      "filas": [
+        {"id": "paint.colour", "nombre": "Colour", "nombre_es": "Color", "tipo": "titulo"},
+        {"id": "paint.colour_2", "nombre": "Colour", "nombre_es": "Color", "tipo": "numero", "inicial": 20, "min": 0, "max": 140, "paso": 1},
+        {"id": "paint.finish", "nombre": "Finish", "nombre_es": "Acabado", "tipo": "lista", "inicial": "Gloss", "valores": [ "Gloss", "Metallic", "Matte", "Satin", "Matte metallic", "Satin metallic", "Chrome" ], "valores_es": [ "Brillante", "Metalizado", "Mate", "Satinado", "Metalizado mate", "Metalizado satinado", "Cromado" ]},
+        {"id": "paint.rainbow", "nombre": "Rainbow", "nombre_es": "Arcoíris", "tipo": "titulo"},
+        {"id": "paint.rainbow_paint", "nombre": "Rainbow paint", "nombre_es": "Pintura arcoíris", "tipo": "interruptor", "inicial": false},
+        {"id": "paint.rainbow_speed", "nombre": "Rainbow speed", "nombre_es": "Velocidad del arcoíris", "tipo": "numero", "inicial": 3, "min": 1, "max": 10, "paso": 1}
+      ]
+    },
+    {
+      "pagina": "weapon",
+      "titulo": "Weapon Menu",
+      "titulo_es": "Menú de armas",
+      "filas": [
+        {"id": "weapon.give_weapon", "nombre": "Give weapon", "nombre_es": "Dar arma", "tipo": "submenu"},
+        {"id": "weapon.max_ammo", "nombre": "Max ammo", "nombre_es": "Munición al máximo", "tipo": "accion"},
+        {"id": "weapon.refill_clip", "nombre": "Refill clip", "nombre_es": "Rellenar cargador", "tipo": "accion"},
+        {"id": "weapon.ammo", "nombre": "Ammo", "nombre_es": "Munición", "tipo": "titulo"},
+        {"id": "weapon.infinite_ammo", "nombre": "Infinite ammo", "nombre_es": "Munición infinita", "tipo": "interruptor", "inicial": false},
+        {"id": "weapon.no_reload", "nombre": "No reload", "nombre_es": "Sin recargar", "tipo": "interruptor", "inicial": false},
+        {"id": "weapon.bullets", "nombre": "Bullets", "nombre_es": "Balas", "tipo": "titulo"},
+        {"id": "weapon.explosive_bullets", "nombre": "Explosive bullets", "nombre_es": "Balas explosivas", "tipo": "lista", "inicial": "Off", "valores": [ "Off", "Grenade", "Sticky bomb", "Molotov", "Big fire", "Hi-octane", "Car", "Plane", "Petrol pump", "Train", "Tanker", "Truck", "Helicopter", "Boat", "Rocket", "Torpedo", "Dynamite", "Dynamite stack", "Lightning", "Firework", "Gas canister", "Lantern", "Smoke", "Tear gas", "Steam", "Flame jet", "Water jet", "Extinguisher", "Bird crap" ], "valores_es": [ "No", "Granada", "Bomba lapa", "Molotov", "Fuego grande", "Alto octanaje", "Coche", "Avión", "Surtidor", "Tren", "Cisterna", "Camión", "Helicóptero", "Barco", "Cohete", "Torpedo", "Dinamita", "Pila de dinamita", "Rayo", "Fuego artificial", "Bombona de gas", "Farol", "Humo", "Gas lacrimógeno", "Vapor", "Chorro de fuego", "Chorro de agua", "Extintor", "Caca de pájaro" ]},
+        {"id": "weapon.one_shot_kill", "nombre": "One shot kill", "nombre_es": "Matar de un tiro", "tipo": "interruptor", "inicial": false},
+        {"id": "weapon.rapid_fire_hold_r2", "nombre": "Rapid fire (hold R2)", "nombre_es": "Disparo rápido (mantén R2)", "tipo": "interruptor", "inicial": false},
+        {"id": "weapon.fun_guns", "nombre": "Fun guns", "nombre_es": "Armas divertidas", "tipo": "titulo"},
+        {"id": "weapon.teleport_gun", "nombre": "Teleport gun", "nombre_es": "Arma de teletransporte", "tipo": "interruptor", "inicial": false},
+        {"id": "weapon.shoot_vehicles", "nombre": "Shoot vehicles", "nombre_es": "Disparar vehículos", "tipo": "interruptor", "inicial": false}
+      ]
+    },
+    {
+      "pagina": "world",
+      "titulo": "World Menu",
+      "titulo_es": "Menú del mundo",
+      "filas": [
+        {"id": "world.weather_menu", "nombre": "Weather Menu", "nombre_es": "Menú del clima", "tipo": "submenu", "abre": "weather"},
+        {"id": "world.time_menu", "nombre": "Time Menu", "nombre_es": "Menú de la hora", "tipo": "submenu", "abre": "time"},
+        {"id": "world.water_menu", "nombre": "Water Menu", "nombre_es": "Menú del agua", "tipo": "submenu", "abre": "water"},
+        {"id": "world.chaos", "nombre": "Chaos", "nombre_es": "Caos", "tipo": "titulo"},
+        {"id": "world.ped_chaos", "nombre": "Ped chaos", "nombre_es": "Caos de peatones", "tipo": "lista", "inicial": "Off", "valores": [ "Off", "Riot", "Aggressive", "Purge" ], "valores_es": [ "No", "Disturbios", "Agresivos", "Purga" ]},
+        {"id": "world.arm_nearby_peds", "nombre": "Arm nearby peds", "nombre_es": "Armar a los peatones cercanos", "tipo": "accion"},
+        {"id": "world.lightning_strike_aim", "nombre": "Lightning strike (aim)", "nombre_es": "Lanzar rayo (apuntando)", "tipo": "accion"},
+        {"id": "world.lightning_storm", "nombre": "Lightning storm", "nombre_es": "Tormenta de rayos", "tipo": "interruptor", "inicial": false}
+      ]
+    },
+    {
+      "pagina": "weather",
+      "titulo": "Weather Menu",
+      "titulo_es": "Menú del clima",
+      "filas": [
+        {"id": "weather.natural_weather", "nombre": "Natural weather", "nombre_es": "Clima natural", "tipo": "accion"},
+        {"id": "weather.hold_the_picked_weather", "nombre": "Hold the picked weather", "nombre_es": "Mantener el clima elegido", "tipo": "interruptor", "inicial": true},
+        {"id": "weather.waves_wind", "nombre": "Waves & wind", "nombre_es": "Olas y viento", "tipo": "lista", "inicial": "Game", "valores": [ "Game", "Calm", "Light", "Medium", "Strong", "Storm", "Hurricane" ], "valores_es": [ "Del juego", "Calma", "Suave", "Medio", "Fuerte", "Temporal", "Huracán" ]},
+        {"id": "weather.clouds", "nombre": "Clouds", "nombre_es": "Nubes", "tipo": "lista", "inicial": "Game", "valores": [ "Game", "Cloudless", "Clear", "Scattered", "Thin layer", "Thick layer", "Hurricane", "Mixed", "Mixed heavy", "Tropical storm" ], "valores_es": [ "Del juego", "Sin nubes", "Despejado", "Dispersas", "Capa fina", "Capa gruesa", "Huracán", "Mezcladas", "Mezcladas densas", "Tormenta tropical" ]},
+        {"id": "weather.weather", "nombre": "Weather", "nombre_es": "Clima", "tipo": "titulo"},
+        {"id": "weather.sunny", "nombre": "Sunny", "nombre_es": "Soleado", "tipo": "accion"},
+        {"id": "weather.clear", "nombre": "Clear", "nombre_es": "Despejado", "tipo": "accion"},
+        {"id": "weather.clouds_2", "nombre": "Clouds", "nombre_es": "Nubes", "tipo": "accion"},
+        {"id": "weather.overcast", "nombre": "Overcast", "nombre_es": "Nublado", "tipo": "accion"},
+        {"id": "weather.dark_overcast", "nombre": "Dark overcast", "nombre_es": "Nublado oscuro", "tipo": "accion"},
+        {"id": "weather.misty", "nombre": "Misty", "nombre_es": "Neblina", "tipo": "accion"},
+        {"id": "weather.fog", "nombre": "Fog", "nombre_es": "Niebla", "tipo": "accion"},
+        {"id": "weather.drizzle", "nombre": "Drizzle", "nombre_es": "Llovizna", "tipo": "accion"},
+        {"id": "weather.shower", "nombre": "Shower", "nombre_es": "Chubasco", "tipo": "accion"},
+        {"id": "weather.rain", "nombre": "Rain", "nombre_es": "Lluvia", "tipo": "accion"},
+        {"id": "weather.thunder", "nombre": "Thunder", "nombre_es": "Truenos", "tipo": "accion"},
+        {"id": "weather.thunderstorm", "nombre": "Thunderstorm", "nombre_es": "Tormenta eléctrica", "tipo": "accion"},
+        {"id": "weather.hurricane", "nombre": "Hurricane", "nombre_es": "Huracán", "tipo": "accion"},
+        {"id": "weather.sandstorm", "nombre": "Sandstorm", "nombre_es": "Tormenta de arena", "tipo": "accion"}
+      ]
+    },
+    {
+      "pagina": "time",
+      "titulo": "Time Menu",
+      "titulo_es": "Menú de la hora",
+      "filas": [
+        {"id": "time.sync_with_console_clock", "nombre": "Sync with console clock", "nombre_es": "Usar la hora de la consola", "tipo": "interruptor", "inicial": false},
+        {"id": "time.console_time", "nombre": "Console time", "nombre_es": "Hora de la consola", "tipo": "dato"},
+        {"id": "time.hour", "nombre": "Hour", "nombre_es": "Hora", "tipo": "numero", "min": 0, "max": 23, "paso": 1},
+        {"id": "time.minute", "nombre": "Minute", "nombre_es": "Minuto", "tipo": "numero", "min": 0, "max": 59, "paso": 1},
+        {"id": "time.freeze_time", "nombre": "Freeze time", "nombre_es": "Congelar la hora", "tipo": "interruptor", "inicial": false},
+        {"id": "time.1_hour", "nombre": "+1 hour", "nombre_es": "+1 hora", "tipo": "accion"},
+        {"id": "time.1_hour_2", "nombre": "-1 hour", "nombre_es": "-1 hora", "tipo": "accion"},
+        {"id": "time.presets", "nombre": "Presets", "nombre_es": "Horas rápidas", "tipo": "titulo"},
+        {"id": "time.midnight_00_00", "nombre": "Midnight 00:00", "nombre_es": "Medianoche 00:00", "tipo": "accion"},
+        {"id": "time.dawn_05_00", "nombre": "Dawn 05:00", "nombre_es": "Amanecer 05:00", "tipo": "accion"},
+        {"id": "time.morning_08_00", "nombre": "Morning 08:00", "nombre_es": "Mañana 08:00", "tipo": "accion"},
+        {"id": "time.noon_12_00", "nombre": "Noon 12:00", "nombre_es": "Mediodía 12:00", "tipo": "accion"},
+        {"id": "time.afternoon_16_00", "nombre": "Afternoon 16:00", "nombre_es": "Tarde 16:00", "tipo": "accion"},
+        {"id": "time.sunset_19_00", "nombre": "Sunset 19:00", "nombre_es": "Atardecer 19:00", "tipo": "accion"},
+        {"id": "time.night_22_00", "nombre": "Night 22:00", "nombre_es": "Noche 22:00", "tipo": "accion"}
+      ]
+    },
+    {
+      "pagina": "water",
+      "titulo": "Water Menu",
+      "titulo_es": "Menú del agua",
+      "filas": [
+        {"id": "water.water_level_m", "nombre": "Water level (m)", "nombre_es": "Nivel del agua (m)", "tipo": "numero", "min": -50, "max": 300, "paso": 1},
+        {"id": "water.water_look", "nombre": "Water look", "nombre_es": "Aspecto del agua", "tipo": "lista", "inicial": "Game", "valores": [ "Game", "Crystal clear", "Muddy brown", "Blood red", "Tropical turquoise", "Deep blue", "Murky", "Swamp green", "Toxic green", "Black oil", "Milk white" ], "valores_es": [ "Del juego", "Cristalina", "Marrón barro", "Rojo sangre", "Turquesa tropical", "Azul profundo", "Turbia", "Verde pantano", "Verde tóxico", "Petróleo negro", "Blanco leche" ]},
+        {"id": "water.wave_height", "nombre": "Wave height", "nombre_es": "Altura de las olas", "tipo": "numero", "inicial": 0, "min": 0, "max": 120, "paso": 5}
+      ]
+    },
+    {
+      "pagina": "misc",
+      "titulo": "Misc Menu",
+      "titulo_es": "Menú de extras",
+      "filas": [
+        {"id": "misc.post_effects_camera_menu", "nombre": "Post Effects Camera Menu", "nombre_es": "Menú de efectos de cámara", "tipo": "submenu", "abre": "post_effects"}
+      ]
+    },
+    {
+      "pagina": "post_effects",
+      "titulo": "Post effects",
+      "titulo_es": "Efectos de cámara",
+      "filas": [
+        {"id": "post_effects.clear_effect", "nombre": "Clear effect", "nombre_es": "Quitar efecto", "tipo": "accion"},
+        {"id": "post_effects.screen_effects", "nombre": "Screen effects", "nombre_es": "Efectos de pantalla", "tipo": "submenu"},
+        {"id": "post_effects.camera_grading", "nombre": "Camera & grading", "nombre_es": "Cámara y color", "tipo": "submenu"},
+        {"id": "post_effects.fog_haze", "nombre": "Fog & haze", "nombre_es": "Niebla y bruma", "tipo": "submenu"}
+      ]
+    },
+    {
+      "pagina": "debug",
+      "titulo": "Debug Menu",
+      "titulo_es": "Menú de depuración",
+      "filas": [
+        {"id": "debug.preview", "nombre": "Preview", "nombre_es": "Vista previa", "tipo": "submenu", "abre": "preview"},
+        {"id": "debug.notification_menu", "nombre": "Notification Menu", "nombre_es": "Menú de notificaciones", "tipo": "submenu", "abre": "notification"},
+        {"id": "debug.esp", "nombre": "ESP", "nombre_es": "ESP", "tipo": "submenu", "abre": "esp"},
+        {"id": "debug.fonts", "nombre": "Fonts", "nombre_es": "Fuentes", "tipo": "titulo"},
+        {"id": "debug.header_font", "nombre": "Header font", "nombre_es": "Fuente de la cabecera", "tipo": "submenu"},
+        {"id": "debug.footer_font", "nombre": "Footer font", "nombre_es": "Fuente del pie", "tipo": "submenu"},
+        {"id": "debug.options_font", "nombre": "Options font", "nombre_es": "Fuente de las opciones", "tipo": "submenu"},
+        {"id": "debug.media", "nombre": "Media", "nombre_es": "Multimedia", "tipo": "titulo"},
+        {"id": "debug.sounds", "nombre": "Sounds", "nombre_es": "Sonidos", "tipo": "submenu"},
+        {"id": "debug.textures", "nombre": "Textures", "nombre_es": "Texturas", "tipo": "submenu", "abre": "textures"}
+      ]
+    },
+    {
+      "pagina": "preview",
+      "titulo": "Preview",
+      "titulo_es": "Vista previa",
+      "filas": [
+        {"id": "preview.toggles", "nombre": "Toggles", "nombre_es": "Interruptores", "tipo": "titulo"},
+        {"id": "preview.toggle", "nombre": "Toggle", "nombre_es": "Interruptor", "tipo": "interruptor", "inicial": false},
+        {"id": "preview.toggle_on_by_default", "nombre": "Toggle (on by default)", "nombre_es": "Interruptor (activado de serie)", "tipo": "interruptor", "inicial": true},
+        {"id": "preview.sliders", "nombre": "Sliders", "nombre_es": "Deslizadores", "tipo": "titulo"},
+        {"id": "preview.int_slider", "nombre": "Int slider", "nombre_es": "Deslizador entero", "tipo": "numero", "inicial": 50, "min": 0, "max": 100, "paso": 5},
+        {"id": "preview.float_slider", "nombre": "Float slider", "nombre_es": "Deslizador decimal", "tipo": "numero", "inicial": 25, "min": 0, "max": 100, "paso": 5},
+        {"id": "preview.signed_slider", "nombre": "Signed slider", "nombre_es": "Deslizador con signo", "tipo": "numero", "inicial": 0, "min": -10, "max": 10, "paso": 1},
+        {"id": "preview.lists", "nombre": "Lists", "nombre_es": "Listas", "tipo": "titulo"},
+        {"id": "preview.list", "nombre": "List", "nombre_es": "Lista", "tipo": "lista", "inicial": "Medium", "valores": [ "Low", "Medium", "High", "Ultra" ], "valores_es": [ "Bajo", "Medio", "Alto", "Ultra" ]},
+        {"id": "preview.other", "nombre": "Other", "nombre_es": "Otros", "tipo": "titulo"},
+        {"id": "preview.action_plays_a_sound", "nombre": "Action (plays a sound)", "nombre_es": "Acción (suena)", "tipo": "accion"},
+        {"id": "preview.sub_menu", "nombre": "Sub Menu", "nombre_es": "Submenú", "tipo": "submenu", "abre": "sub_menu"},
+        {"id": "preview.info", "nombre": "Info", "nombre_es": "Información", "tipo": "dato"},
+        {"id": "preview.reset_preview_values", "nombre": "Reset preview values", "nombre_es": "Restablecer valores de prueba", "tipo": "accion"}
+      ]
+    },
+    {
+      "pagina": "sub_menu",
+      "titulo": "Sub Menu",
+      "titulo_es": "Submenú",
+      "filas": [
+        {"id": "sub_menu.nested_toggle", "nombre": "Nested toggle", "nombre_es": "Interruptor interior", "tipo": "interruptor", "inicial": false},
+        {"id": "sub_menu.depth", "nombre": "Depth", "nombre_es": "Profundidad", "tipo": "dato"}
+      ]
+    },
+    {
+      "pagina": "textures",
+      "titulo": "Textures",
+      "titulo_es": "Texturas",
+      "filas": [
+        {"id": "textures.blips", "nombre": "Blips", "nombre_es": "Iconos del mapa", "tipo": "submenu"},
+        {"id": "textures.images", "nombre": "Images", "nombre_es": "Imágenes", "tipo": "submenu"},
+        {"id": "textures.animated", "nombre": "Animated", "nombre_es": "Animadas", "tipo": "submenu"}
+      ]
+    },
+    {
+      "pagina": "notification",
+      "titulo": "Notification Menu",
+      "titulo_es": "Menú de notificaciones",
+      "filas": [
+        {"id": "notification.help_top_left", "nombre": "Help (top left)", "nombre_es": "Ayuda (arriba a la izquierda)", "tipo": "titulo"},
+        {"id": "notification.help_text", "nombre": "Help text", "nombre_es": "Texto de ayuda", "tipo": "accion"},
+        {"id": "notification.help_text_timed_10_s", "nombre": "Help text, timed 10 s", "nombre_es": "Texto de ayuda de 10 s", "tipo": "accion"},
+        {"id": "notification.feed_right", "nombre": "Feed (right)", "nombre_es": "Avisos (derecha)", "tipo": "titulo"},
+        {"id": "notification.ticker", "nombre": "Ticker", "nombre_es": "Aviso de texto", "tipo": "accion"},
+        {"id": "notification.toast", "nombre": "Toast", "nombre_es": "Aviso", "tipo": "accion"},
+        {"id": "notification.toast_skinny", "nombre": "Toast, skinny", "nombre_es": "Aviso fino", "tipo": "accion"},
+        {"id": "notification.toast_special", "nombre": "Toast, special", "nombre_es": "Aviso especial", "tipo": "accion"},
+        {"id": "notification.centre", "nombre": "Centre", "nombre_es": "Centro", "tipo": "titulo"},
+        {"id": "notification.game_update_banner", "nombre": "Game update banner", "nombre_es": "Cartel de actualización", "tipo": "accion"},
+        {"id": "notification.central_message", "nombre": "Central message", "nombre_es": "Mensaje central", "tipo": "accion"},
+        {"id": "notification.bottom", "nombre": "Bottom", "nombre_es": "Abajo", "tipo": "titulo"},
+        {"id": "notification.objective_text", "nombre": "Objective text", "nombre_es": "Texto de objetivo", "tipo": "accion"},
+        {"id": "notification.clear", "nombre": "Clear", "nombre_es": "Quitar", "tipo": "titulo"},
+        {"id": "notification.clear_help_and_objective", "nombre": "Clear help and objective", "nombre_es": "Quitar ayuda y objetivo", "tipo": "accion"}
+      ]
+    },
+    {
+      "pagina": "esp",
+      "titulo": "ESP",
+      "titulo_es": "ESP",
+      "filas": [
+        {"id": "esp.npc_esp", "nombre": "NPC ESP", "nombre_es": "ESP de peatones", "tipo": "interruptor", "inicial": false},
+        {"id": "esp.parts", "nombre": "Parts", "nombre_es": "Partes", "tipo": "titulo"},
+        {"id": "esp.snap_lines", "nombre": "Snap lines", "nombre_es": "Líneas", "tipo": "interruptor", "inicial": true},
+        {"id": "esp.box", "nombre": "Box", "nombre_es": "Recuadro", "tipo": "interruptor", "inicial": true},
+        {"id": "esp.skeleton", "nombre": "Skeleton", "nombre_es": "Esqueleto", "tipo": "interruptor", "inicial": true},
+        {"id": "esp.head_circle", "nombre": "Head circle", "nombre_es": "Círculo en la cabeza", "tipo": "interruptor", "inicial": true},
+        {"id": "esp.look", "nombre": "Look", "nombre_es": "Aspecto", "tipo": "titulo"},
+        {"id": "esp.snap_line_colour", "nombre": "Snap line colour", "nombre_es": "Color de las líneas", "tipo": "lista", "inicial": "White", "valores": [ "White", "Red", "Green", "Blue", "Yellow", "Pink", "Cyan", "Orange", "Black" ], "valores_es": [ "Blanco", "Rojo", "Verde", "Azul", "Amarillo", "Rosa", "Cian", "Naranja", "Negro" ]},
+        {"id": "esp.box_colour", "nombre": "Box colour", "nombre_es": "Color del recuadro", "tipo": "lista", "inicial": "Red", "valores": [ "White", "Red", "Green", "Blue", "Yellow", "Pink", "Cyan", "Orange", "Black" ], "valores_es": [ "Blanco", "Rojo", "Verde", "Azul", "Amarillo", "Rosa", "Cian", "Naranja", "Negro" ]},
+        {"id": "esp.skeleton_colour", "nombre": "Skeleton colour", "nombre_es": "Color del esqueleto", "tipo": "lista", "inicial": "White", "valores": [ "White", "Red", "Green", "Blue", "Yellow", "Pink", "Cyan", "Orange", "Black" ], "valores_es": [ "Blanco", "Rojo", "Verde", "Azul", "Amarillo", "Rosa", "Cian", "Naranja", "Negro" ]},
+        {"id": "esp.line_thickness_px", "nombre": "Line thickness (px)", "nombre_es": "Grosor de línea (px)", "tipo": "numero", "inicial": 2, "min": 1, "max": 6, "paso": 1},
+        {"id": "esp.filter", "nombre": "Filter", "nombre_es": "Filtro", "tipo": "titulo"},
+        {"id": "esp.animals_too", "nombre": "Animals too", "nombre_es": "Incluir animales", "tipo": "interruptor", "inicial": false},
+        {"id": "esp.dead_npcs_too", "nombre": "Dead NPCs too", "nombre_es": "Incluir muertos", "tipo": "interruptor", "inicial": false},
+        {"id": "esp.only_npcs_on_screen", "nombre": "Only NPCs on screen", "nombre_es": "Solo los que están en pantalla", "tipo": "interruptor", "inicial": true},
+        {"id": "esp.max_distance_m", "nombre": "Max distance (m)", "nombre_es": "Distancia máxima (m)", "tipo": "numero", "inicial": 100, "min": 10, "max": 500, "paso": 10},
+        {"id": "esp.sync", "nombre": "Sync", "nombre_es": "Sincronización", "tipo": "titulo"},
+        {"id": "esp.anchor_to_the_world", "nombre": "Anchor to the world", "nombre_es": "Fijar al mundo", "tipo": "interruptor", "inicial": true},
+        {"id": "esp.lag_compensation_frames", "nombre": "Lag compensation (frames)", "nombre_es": "Compensar retraso (fotogramas)", "tipo": "numero", "inicial": 10, "min": 0, "max": 30, "paso": 1}
+      ]
+    }
+  ]
+}

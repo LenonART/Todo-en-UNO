@@ -46,10 +46,13 @@
 #define RC_HASH     0xF60CF1EAu
 
 // ECS vehicle detection
-#define RVA_PED      0xDCDBCB0u
-#define RVA_ECS_STR  0xDCECE4Cu
-#define RVA_ECS_WRD  0xDCECE58u
-#define RVA_ECS_TBL  0xDCECE68u
+/* 01.002.001; game_use_0103 changes them (candidates from matching both versions, only ever read) */
+static uint32_t g_rva_ped = 0xDCDBCB0u, g_rva_ecs_str = 0xDCECE4Cu, g_rva_ecs_wrd = 0xDCECE58u, g_rva_ecs_tbl = 0xDCECE68u,
+                g_rva_pad = 0xE063660u;
+#define RVA_PED      g_rva_ped
+#define RVA_ECS_STR  g_rva_ecs_str
+#define RVA_ECS_WRD  g_rva_ecs_wrd
+#define RVA_ECS_TBL  g_rva_ecs_tbl
 #define ECS_SLOT_VEH 0x47
 #define VEH_FLAG_IN  0x20
 
@@ -88,7 +91,7 @@ static const char CAP_HEX[] = "81fe864409fd7405e9730200004883ec08e8900000004883c
 static const uint8_t CAP_SITE_PAY[8] = { 0xe9, 0x3b, 0x05, 0x00, 0x07, 0x90, 0x90, 0x90 };
 
 // L3 + D-pad combos
-#define PAD0_HELD   0xE063660u
+#define PAD0_HELD   g_rva_pad
 
 static const uint8_t SITE_ORIG[7] = { 0x48, 0x8b, 0x3d, 0xb3, 0x54, 0xc5, 0x05 };
 static const uint8_t S_ORIG[8]    = { 0x4c, 0x89, 0xff, 0xe8, 0x4e, 0x92, 0x03, 0xfa };
@@ -257,7 +260,81 @@ pid_t game_find_gta(void) {
     free(buf); return found;
 }
 
+/* GTA VI of any region or version (the generator takes them all; the Mod Menu and the radio only TITLE 01.002.001) */
+pid_t game_find_any_gta(void) {
+    static const char *const ids[] = { TITLE, "PPSA01547", "PPSA29660" };
+    int mib[4] = {CTL_KERN, KERN_PROC, KERN_PROC_PROC, 0};
+    size_t sz = 0; uint8_t *buf, *p; pid_t found = -1; char tid[16];
+    if (sysctl(mib, 4, NULL, &sz, NULL, 0) || !(buf = malloc(sz))) return -1;
+    if (sysctl(mib, 4, buf, &sz, NULL, 0)) { free(buf); return -1; }
+    for (p = buf; p < buf + sz && found < 0;) {
+        struct kinfo_proc *ki = (struct kinfo_proc *)p;
+        if (ki->ki_structsize <= 0) break;
+        p += ki->ki_structsize;
+        if (ki->ki_pid <= 0 || strncmp(ki->ki_comm, "eboot.bin", 9) || title_of_pid(ki->ki_pid, tid)) continue;
+        for (size_t i = 0; i < sizeof ids / sizeof *ids; i++) if (!strcmp(tid, ids[i])) found = ki->ki_pid;
+    }
+    free(buf); return found;
+}
+
+/* One look at the game for the Mod Menu (menu_step.h). Reads only. The two pointers are the ones its loader takes, with the
+   values 01.002.001 ships: another version, or another menu already there, does not match. */
+void game_menu_look(struct menu_seen *o) {
+    const uint64_t base = 0x400000;
+    uint64_t blur = 0, acquire = 0, ped = 0;
+    uint32_t id = 0;
+    memset(o, 0, sizeof *o);
+    pid_t pid = game_find_any_gta();
+    if (pid <= 0) return;
+    o->pid = pid;
+#define LOOK(va, v) (kernel_proc_copyout(pid, (intptr_t)(va), &(v), sizeof(v)) == 0)
+    /* the program parameters of 01.003.001 ("ORBI" at +8): the mark the generator's module tells that build by */
+    uint32_t orbi = 0;
+    o->build_0103 = LOOK(base + 0xA349AF0u + 8, orbi) && orbi == 0x4942524Fu;
+    if (game_find_gta() != pid) return;   /* another region's title */
+    o->version_ok = LOOK(base + 0xA2CAFF0u, blur) && blur == 0x1B53B30u && LOOK(base + 0xA3DF5A0u, acquire) && acquire == 0x90F0C10u;
+    if (o->build_0103) o->version_ok = 1;   /* v9: the menu has both versions' addresses and checks the code itself */
+    if (!o->version_ok) return;
+    if (!LOOK(base + (o->build_0103 ? 0xA346878u : 0xA3EA780u), o->pad)) o->pad = 0;
+    o->session = LOOK(base + (o->build_0103 ? 0xDBF8000u : RVA_PED), ped) && ped && LOOK(ped + 0x9C, id) && (id & 0x3E0000) == 0x60000;
+#undef LOOK
+}
+
+int game_is_0103(pid_t pid) {
+    uint32_t orbi = 0;
+    return kernel_proc_copyout(pid, (intptr_t)(0x400000 + 0xA349AF0u + 8), &orbi, sizeof orbi) == 0 && orbi == 0x4942524Fu;
+}
+
+/* Who answers for the wave player's GenerateFrame. Reads only. */
+enum sound_slot game_sound_slot(pid_t pid) {
+    const uint64_t base = 0x400000;
+    const int v3 = game_is_0103(pid);
+    uint64_t v = 0;
+    if (kernel_proc_copyout(pid, (intptr_t)(base + (v3 ? 0xA2F1688u : 0xA395598u)), &v, sizeof v)) return SOUND_OTHER;
+    if (v == base + (v3 ? 0x5CC5E0u : 0x6049F0u)) return SOUND_GAME;
+    return !v3 && v == base + 0xE802800u ? SOUND_YTRADIO : SOUND_OTHER;   /* RI_CAVE in its vipatch.c */
+}
+
 pid_t game_get_pid(void) { return g_pid; }
+
+/* 01.003.001: the radio reads whether the player is in a vehicle and the controller, and writes nothing */
+void game_use_0103(pid_t pid) {
+    g_pid = pid;
+    g_base = 0x400000;
+    g_rva_ped = 0xDBF8000u, g_rva_ecs_str = 0xDC0927Cu, g_rva_ecs_wrd = 0xDC09288u, g_rva_ecs_tbl = 0xDC09298u;
+    g_rva_pad = 0xDF7FCE0u;
+}
+
+/* 1 when L3 + D-pad left has just been pressed */
+int game_pad_skip(void) {
+    static int down;
+    uint32_t h = 0;
+    if (g_pid < 0 || rd(g_base + g_rva_pad, &h, 4)) return 0;
+    const int now = (h & (0x0200u | 0x8000u)) == (0x0200u | 0x8000u) && !(h & 0x0004u /* L1 */);
+    const int pressed = now && !down;
+    down = now;
+    return pressed;
+}
 
 static int port_busy(int port) {
     int s = socket(AF_INET, SOCK_DGRAM, 0); if (s < 0) return 0;

@@ -1,0 +1,106 @@
+[
+  {
+    "titulo": "Hip-hop", "titulo_es": "Hip-hop", "filas": [
+      {"nombre": "Hip-hop, wild", "nombre_es": "Hip-hop a tope", "escenario": "stand_dance_hiphop_high"},
+      {"nombre": "Hip-hop", "nombre_es": "Hip-hop", "escenario": "stand_dance_hiphop_med"},
+      {"nombre": "Hip-hop, calm", "nombre_es": "Hip-hop suave", "escenario": "stand_dance_hiphop_low"},
+      {"nombre": "Hip-hop sway, max", "nombre_es": "Hip-hop sensual al máximo", "escenario": "stand_dance_hiphop_sexy_max"},
+      {"nombre": "Hip-hop sway, wild", "nombre_es": "Hip-hop sensual a tope", "escenario": "stand_dance_hiphop_sexy_high"},
+      {"nombre": "Hip-hop sway", "nombre_es": "Hip-hop sensual", "escenario": "stand_dance_hiphop_sexy_med"},
+      {"nombre": "Hip-hop sway, slow", "nombre_es": "Hip-hop sensual lento", "escenario": "stand_dance_hiphop_sexy_low"},
+      {"nombre": "Hip-hop, awkward", "nombre_es": "Hip-hop torpe", "escenario": "stand_dance_hiphop_cringe_med"}
+    ]
+  },
+  {
+    "titulo": "Techno", "titulo_es": "Techno", "filas": [
+      {"nombre": "Techno, max", "nombre_es": "Techno al máximo", "escenario": "stand_dance_techno_max"},
+      {"nombre": "Techno, wild", "nombre_es": "Techno a tope", "escenario": "stand_dance_techno_high"},
+      {"nombre": "Techno", "nombre_es": "Techno", "escenario": "stand_dance_techno_med"},
+      {"nombre": "Techno, calm", "nombre_es": "Techno suave", "escenario": "stand_dance_techno_low"},
+      {"nombre": "Hands up, max", "nombre_es": "Manos arriba al máximo", "escenario": "stand_dance_techno_handsinair_max"},
+      {"nombre": "Hands up, wild", "nombre_es": "Manos arriba a tope", "escenario": "stand_dance_techno_handsinair_high"},
+      {"nombre": "Hands up", "nombre_es": "Manos arriba", "escenario": "stand_dance_techno_handsinair_med"},
+      {"nombre": "Hands up, calm", "nombre_es": "Manos arriba suave", "escenario": "stand_dance_techno_handsinair_low"},
+      {"nombre": "Techno sway, max", "nombre_es": "Techno sensual al máximo", "escenario": "stand_dance_techno_sexy_max"},
+      {"nombre": "Techno sway, wild", "nombre_es": "Techno sensual a tope", "escenario": "stand_dance_techno_sexy_high"},
+      {"nombre": "Techno sway", "nombre_es": "Techno sensual", "escenario": "stand_dance_techno_sexy_med"},
+      {"nombre": "Techno sway, slow", "nombre_es": "Techno sensual lento", "escenario": "stand_dance_techno_sexy_low"},
+      {"nombre": "Techno, awkward max", "nombre_es": "Techno torpe al máximo", "escenario": "stand_dance_techno_cringe_max"},
+      {"nombre": "Techno, awkward wild", "nombre_es": "Techno torpe a tope", "escenario": "stand_dance_techno_cringe_high"},
+      {"nombre": "Techno, awkward", "nombre_es": "Techno torpe", "escenario": "stand_dance_techno_cringe_med"}
+    ]
+  },
+  {
+    "titulo": "Rock", "titulo_es": "Rock", "filas": [
+      {"nombre": "Rock, max", "nombre_es": "Rock al máximo", "escenario": "stand_dance_rock_max"},
+      {"nombre": "Rock, wild", "nombre_es": "Rock a tope", "escenario": "stand_dance_rock_high"},
+      {"nombre": "Rock", "nombre_es": "Rock", "escenario": "stand_dance_rock_med"},
+      {"nombre": "Rock, calm", "nombre_es": "Rock suave", "escenario": "stand_dance_rock_low"},
+      {"nombre": "Rock sway, max", "nombre_es": "Rock sensual al máximo", "escenario": "stand_dance_rock_sexy_max"},
+      {"nombre": "Rock sway, wild", "nombre_es": "Rock sensual a tope", "escenario": "stand_dance_rock_sexy_high"},
+      {"nombre": "Rock sway", "nombre_es": "Rock sensual", "escenario": "stand_dance_rock_sexy_med"},
+      {"nombre": "Rock sway, slow", "nombre_es": "Rock sensual lento", "escenario": "stand_dance_rock_sexy_low"}
+    ]
+  },
+  {
+    "titulo": "Latin & twerk", "titulo_es": "Latino y twerk", "filas": [
+      {"nombre": "Latin, wild", "nombre_es": "Latino a tope", "escenario": "stand_dance_latin_high"},
+      {"nombre": "Latin", "nombre_es": "Latino", "escenario": "stand_dance_latin_med"},
+      {"nombre": "Latin, calm", "nombre_es": "Latino suave", "escenario": "stand_dance_latin_low"},
+      {"nombre": "Latin sway, wild", "nombre_es": "Latino sensual a tope", "escenario": "stand_dance_latin_sexy_high"},
+      {"nombre": "Latin sway, slow", "nombre_es": "Latino sensual lento", "escenario": "stand_dance_latin_sexy_low"},
+      {"nombre": "Latin, hands up", "nombre_es": "Latino con manos arriba", "escenario": "stand_dance_latin_sexy_handsinair_high"},
+      {"nombre": "Twerk", "nombre_es": "Twerk", "escenario": "stand_dance_twerk"},
+      {"nombre": "Twerk on stage", "nombre_es": "Twerk en el escenario", "escenario": "lean_stage_dance_twerk"},
+      {"nombre": "Drunk dance", "nombre_es": "Baile borracho", "escenario": "stand_dance_drunk_med"},
+      {"nombre": "Dancer waiting", "nombre_es": "Bailarina esperando", "escenario": "stand_dance_sexy_waiting_dancer"}
+    ]
+  },
+  {
+    "titulo": "Gestures", "titulo_es": "Gestos", "filas": [
+      {"nombre": "Cheer", "nombre_es": "Animar", "escenario": "stand_cheer"},
+      {"nombre": "Flirty", "nombre_es": "Coqueto", "escenario": "stand_flirty"},
+      {"nombre": "Arms crossed", "nombre_es": "Brazos cruzados", "escenario": "stand_armscrossed"},
+      {"nombre": "Arms crossed, tough", "nombre_es": "Brazos cruzados de barrio", "escenario": "stand_armscrossed_gangvibe"},
+      {"nombre": "Tough pose", "nombre_es": "Pose de barrio", "escenario": "stand_generic_gangvibe"},
+      {"nombre": "Stressed", "nombre_es": "Estresado", "escenario": "stand_stressed"},
+      {"nombre": "Exhausted", "nombre_es": "Agotado", "escenario": "stand_exhausted"},
+      {"nombre": "Feeling ill", "nombre_es": "Mareado", "escenario": "stand_ill"},
+      {"nombre": "Restless", "nombre_es": "Inquieto", "escenario": "stand_tweak"},
+      {"nombre": "Wait", "nombre_es": "Esperar", "escenario": "stand_wait"},
+      {"nombre": "Take a photo", "nombre_es": "Hacer una foto", "escenario": "stand_camera_takephoto"},
+      {"nombre": "Mirror selfie", "nombre_es": "Selfi en el espejo", "escenario": "stand_mirror_selfie"},
+      {"nombre": "Sun lotion", "nombre_es": "Crema solar", "escenario": "stand_applysuntanlotion"},
+      {"nombre": "Eat", "nombre_es": "Comer", "escenario": "stand_eat_handheldfood"},
+      {"nombre": "Protein shake", "nombre_es": "Batido de proteínas", "escenario": "stand_proteinshake"},
+      {"nombre": "Throw up", "nombre_es": "Vomitar", "escenario": "kneel_vomit_drunk"}
+    ]
+  },
+  {
+    "titulo": "Fitness", "titulo_es": "Ejercicio", "filas": [
+      {"nombre": "Stretch", "nombre_es": "Estirar", "escenario": "stand_stretch"},
+      {"nombre": "Stretch arms", "nombre_es": "Estirar los brazos", "escenario": "stand_stretch_arms"},
+      {"nombre": "Squats", "nombre_es": "Sentadillas", "escenario": "stand_squats"},
+      {"nombre": "Burpees", "nombre_es": "Burpees", "escenario": "stand_burpee"},
+      {"nombre": "Push-ups", "nombre_es": "Flexiones", "escenario": "kneel_pushups_ground"},
+      {"nombre": "Sit-ups", "nombre_es": "Abdominales", "escenario": "lying_ground_situps"},
+      {"nombre": "Plank", "nombre_es": "Plancha", "escenario": "lying_plank"},
+      {"nombre": "Bicycle crunches", "nombre_es": "Abdominales de bicicleta", "escenario": "lying_ground_bicyclecrunches"},
+      {"nombre": "Hip thrusts", "nombre_es": "Elevación de cadera", "escenario": "lying_ground_hipthrusts"},
+      {"nombre": "Lateral raises", "nombre_es": "Elevaciones laterales", "escenario": "stand_lateralraises"},
+      {"nombre": "Yoga", "nombre_es": "Yoga", "escenario": "sit_ground_yoga"},
+      {"nombre": "Meditate", "nombre_es": "Meditar", "escenario": "sit_ground_meditate"}
+    ]
+  },
+  {
+    "titulo": "Relax", "titulo_es": "Relax", "filas": [
+      {"nombre": "Sit down", "nombre_es": "Sentarse en el suelo", "escenario": "sit_ground"},
+      {"nombre": "Bored", "nombre_es": "Aburrido", "escenario": "sit_ground_bored"},
+      {"nombre": "Down", "nombre_es": "Deprimido", "escenario": "sit_ground_depressed"},
+      {"nombre": "Lie down", "nombre_es": "Tumbarse", "escenario": "lying_ground_onback"},
+      {"nombre": "Sunbathe face up", "nombre_es": "Tomar el sol boca arriba", "escenario": "lying_ground_sunbathe_faceup"},
+      {"nombre": "Sunbathe face down", "nombre_es": "Tomar el sol boca abajo", "escenario": "lying_ground_sunbathe_facedown"},
+      {"nombre": "Passed out", "nombre_es": "Desmayado", "escenario": "lying_ground_passedout"}
+    ]
+  }
+]

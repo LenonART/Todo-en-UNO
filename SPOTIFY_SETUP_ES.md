@@ -109,35 +109,6 @@ echo "spotify status" | nc -u -w1 <IP_DE_LA_PS5> 1855
 - La página de login escucha en el puerto `1853` de la PS5, solo en tu red local. No abras ese puerto en el router.
 - Abrir el navegador de la PS5 con Cuadrado en la rueda usa `sceSystemServiceLaunchWebBrowser`; si en tu firmware no se abre, usa el método del móvil.
 
-## Todo en uno: GTA6-FM + ps5debug-NG + generador de cuadros + Leonida
+## Todo en uno
 
-`make todo` crea `TODO-EN-UNO-V2.elf`, que lleva dentro los ELF de `extra/`:
-`ps5debug.elf` (1.3.3), `framegen.elf` y `leonida.elf` (0.7). Los lanza en ese orden.
-
-1. Con GTA VI **cerrado**, envía solo ese ELF (no envíes además los otros).
-2. Espera los avisos y abre GTA VI. El menú Leonida (R3 + Derecha en la cruceta) entra solo en el modo historia.
-   Con ps5debug activo, el generador espera unos segundos más después de entrar al mundo.
-3. Repite los pasos cada vez que vuelvas a abrir el juego: el generador se prepara para un solo arranque.
-
-En `/data/gta6-fm/radio.txt`, `ps5debug=0`, `framegen=0` o `leonida=0` dejan de lanzar cada uno.
-Leonida necesita ps5debug. Si ps5debug ya está en marcha, no se lanza otra vez.
-
-### Solo Leonida aplica parches
-
-El generador incluido (Frame Gen global ligero16) solo aplica un parche a GTA VI: "memoria de GPU -1 GiB" en PS5
-base, el que necesita para funcionar. Todos los demás parches del juego son de Leonida. Con el cambio de
-`extra/framegen-global.patch`, en GTA VI el generador no pone su bloque de memoria en la zona 0xE7C0000-0xE7C8000,
-donde Leonida y Miami YTRadio guardan sus datos.
-
-En "VI-Patches" de Leonida:
-- Activa **Close game fix** (antes lo ponía el generador).
-- No actives **Weather fix** (ninguna variante): con el generador cuelga el juego.
-- Evita los de FPS y resolución (40 FPS, 60 FPS, 1080p, 720p): chocan con el ajuste del generador.
-- Ultrawide, No clothing y Mandy/Vicky no caben junto al generador: Leonida los rechaza sin escribir nada.
-- No actives la opción **120 Hz** de Leonida 0.7 junto al generador: los dos cambian el ritmo de cuadros.
-
-Leonida 0.7 escribe sus nuevos ganchos (andar bajo el agua, humo de ruedas, radio…) justo donde antes estaban
-el código de GTA6-FM y el cargador del generador. Con `leonida=1` los dos se mueven: el cargador del generador
-va a `0x8F69300` y GTA6-FM a `0x8F6B400` (código) y `0xE7C7800` (datos), fuera de las zonas de Leonida.
-
-Si activas su emisora AirPlay o Leonida Player, el nombre de la emisora de GTA6-FM puede salir cambiado.
+El orden de arranque, los ajustes de `/data/gta6-fm/radio.txt` y los botones del todo en uno están en [README.md](README.md).

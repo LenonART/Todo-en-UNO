@@ -61,18 +61,19 @@ $(OUT): $(PLAYER_SRCS) src/player/spotify.h src/player/https.h src/player/trust_
 		-lkernel_sys -lpthread -lkernel \
 		-lSceUserService -lSceSystemService
 
-# 6. All-in-one: the same player with ps5debug, the frame generator, Leonida and Miami YTRadio inside
-TODO_OUT     := TODO-EN-UNO-V2.elf
-EXTRA_ELFS   := extra/ps5debug.elf extra/framegen.elf extra/leonida.elf extra/ytradio.elf
+# 6. All-in-one: the same player with ps5debug, the frame generator, the Mod Menu and Miami YTRadio inside
+TODO_OUT     := TODO-EN-UNO-V23-PRIVADO.elf
+EXTRA_ELFS   := extra/ps5debug.elf extra/framegen.elf extra/menu.elf extra/ytradio.elf
 
 todo: $(TODO_OUT)
-$(TODO_OUT): $(OUT) $(EXTRA_ELFS)
+$(TODO_OUT): $(OUT) $(EXTRA_ELFS) src/svc/klock.c src/svc/menu_room.c src/svc/menu_room.h src/player/menu_log.h
 	$(CC) $(CFLAGS) \
 		-Isrc/player -Isrc/svc -I$(BSSL_DIR)/inc \
 		-DVR_SVC_ELF='"src/svc/radio_svc.elf"' -DVR_SPOTLESS_ELF='"$(SPOTLESS_ELF)"' \
 		-DVR_EXTRAS \
 		-o $@ \
-		$(PLAYER_SRCS) $(SVC_SRCS) $(BSSL_LIB) \
+		$(PLAYER_SRCS) $(SVC_SRCS) src/svc/klock.c src/svc/menu_room.c $(BSSL_LIB) \
+		-Wl,--wrap=kernel_copyin -Wl,--wrap=kernel_copyout -Wl,--wrap=kernel_dynlib_dlsym -Wl,--wrap=kernel_get_proc -Wl,--wrap=kernel_getlong -Wl,--wrap=kernel_mprotect -Wl,--wrap=kernel_proc_copyin -Wl,--wrap=kernel_proc_copyout -Wl,--wrap=kernel_set_ucred_authid -Wl,--wrap=kernel_set_ucred_caps -Wl,--wrap=mdbg_copyin -Wl,--wrap=mdbg_copyout \
 		-lkernel_sys -lpthread -lkernel \
 		-lSceUserService -lSceSystemService
 

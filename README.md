@@ -9,8 +9,6 @@
 
 ---
 
-## Qué es
-
 ## Soporte
 
 Funciona en **todos los firmwares** de PS5 con jailbreak.
@@ -23,7 +21,9 @@ Funciona en **todos los firmwares** de PS5 con jailbreak.
 | Spotless | ✅ Sí | ✅ Sí |
 | Miami YTRadio (v3) | ✅ Sí | ⚠️ No del todo soportado |
 
-**Todo en UNO** reúne en un solo payload todo lo que uso con GTA VI (PPSA38500 v01.002.001):
+## Qué es
+
+**Todo en UNO** reúne en un solo payload todo lo que uso con GTA VI (PPSA38500 v01.002.001 y v01.003.001):
 
 - **Miami YTRadio**: la radio. Pone YouTube Music en la rueda de radio del juego.
 - **Spotless**: deja iniciar sesión en la app nativa de Spotify de la PS5 sin PSN. Spotify suena desde su propia app, no desde la rueda (su audio no se puede pasar a la radio y la emisora solo serviría con Premium).

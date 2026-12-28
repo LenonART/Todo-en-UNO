@@ -32,6 +32,82 @@ Funciona en **todos los firmwares** de PS5 con jailbreak.
 
 Nada modifica los archivos del juego: todo vive en memoria y desaparece al reiniciar.
 
+## Novedades de la v32
+
+- **Un solo ELF que detecta el firmware** y elige la ruta (`src/player/route.h`). El primer aviso dice las dos cosas, y también `radio.log`.
+  - **Ruta clásica, por debajo del 14.00:** el orden, las esperas y la memoria de la v22, la última vista funcionando en 13.60. El generador espera 25 s y el menú 30 s más. El menú recibe memoria directa del juego (`src/svc/menu_room.c`, de vuelta) y su cargador la usa (`given_memory.hpp`, `src/svc/menu_given.h`). Si no hay, usa la suya, como en la v31.
+  - **Ruta 14.xx:** la misma de la v31.
+- **`/data/mod menu/estado.txt`:** una línea por pieza. Dice cuál entró y cuál no.
+- Por debajo del 14 ya no se miran los puertos 9021 y 744 cada dos segundos. La lectura de la dirección del juego va con el mismo cierre que las demás lecturas del kernel.
+- **Diferencia con la v22 en la ruta clásica:** el menú es el nuevo (0.5.x, con idioma) y Miami YTRadio es el compilado de su código, con los mismos ganchos en 01.002.001.
+- La causa del fallo por debajo del 14 no está confirmada. Probado solo en PC: `tests/route_test.c`, `tests/menu_room_test.c` y las pruebas de Open Leonida.
+
+## Novedades de la v31
+
+- **Idioma del menú:** Ajustes, primera fila, "Idioma / Language". Español o inglés, cambia al momento y queda guardado (`language` en `settings.ini`). El español viene de `base/lang/es.json`; el inglés es el texto original.
+- **Buscador (R3):** desde la v28 solo encontraba filas por su nombre en inglés. Ahora busca en el idioma de la pantalla y también en inglés.
+- **Avisos del menú** en el idioma elegido, sin repetirse. Traducidos 290 textos que seguían en inglés: cuerpo, piezas de vehículo y edificios.
+- **Arreglos nuevos de Open Leonida 0.5.1:** atravesar paredes sin empujones ni caídas, modo incógnito y hasta 50 guardaespaldas.
+- **Fuera a propósito:** los modelos y las páginas para adultos.
+- Probado solo en PC: pruebas de Open Leonida (base, cargador y 495 del menú).
+
+## Novedades de la v30
+
+- **Generador completo con el juego en otra dirección** (FSR 4, FSR 3, MOTION y su menú entero). LenonART confirmó la v29 en la consola con 14.23: el flujo óptico entra. El módulo se compiló para la dirección habitual, pero todas sus direcciones del juego salen de una sola función. El cargador cambia esos bytes en su copia antes de entregarla (`native/one/moved.h`); el módulo no se recompila.
+- **Reserva:** si el completo entra y falla, o tres inicios seguidos se cierran antes de que cargue, el siguiente inicio usa el flujo óptico. Queda anotado en `/data/frame gen next by LenonART/ps5-fg-moved-optico-v30`; al borrarlo se vuelve a intentar el completo. También se usa si el juego cae por encima de los 2 GiB.
+- Probado solo en PC: `native/one/tests/run_moved_test.sh` ejecuta la función real del módulo, antes y después, con todas las direcciones de las dos versiones y siete direcciones de carga.
+
+## Novedades de la v29
+
+- **Juego cargado en otra dirección** (visto en una consola con 14.23 y 01.003.001, con el código legible). La dirección no dice qué copia es: decide si el código se deja leer y escribir. La v28 decía "cargado en otra dirección, no lo toco". Ahora la prueba de escritura va a la dirección real y, si sale bien, en el siguiente inicio entran las tres partes:
+  - **Generador:** el módulo de GTA VI tiene escrita la dirección habitual, así que entra la parte para cualquier juego (`global/`), que busca las direcciones. Da flujo óptico x2, sin FSR 4 ni vectores de movimiento. En PS5 base libera 1 GiB de memoria de vídeo del juego, como la otra.
+  - **Menú:** se envía cuando el generador ha terminado, y él espera al modo historia.
+  - **Miami YTRadio:** solo por la emisora del menú, en las dos versiones del juego.
+- **Código oculto:** la parte para cualquier juego ya no busca hueco ni escribe en código que no se deja leer (`code_read` en `glob_core.c`).
+- Probado solo en PC. Registro del generador en ese caso: `otros-juegos-ps5-fg-global.txt`.
+
+## Novedades de la v28
+
+- **Menú Open Leonida 0.5.0** (MIT, James St-Pierre), compilado de su código con los textos en español. Sustituye a la 0.4.0 en las dos versiones. Trae su propia memoria, así que `menu_room.c` ya no se usa.
+- **Copias compradas en 14.42.** El juego se carga en otra dirección y su código no se deja leer. El lanzador busca la dirección (`fw_game_base`) y, si el código está oculto, manda solo el menú, que usa los datos del juego y kstuff. El generador no puede entrar ahí.
+- **YouTube Music en 01.003.001.** Miami YTRadio no toca esa versión del juego: envía su sonido al menú por un puerto de la propia consola (`src/menu_link.c` en su código, 127.0.0.1:9119). En el menú: Mi música, Mi música en la radio. Siguiente y anterior cambian la canción de Miami YTRadio.
+- **Miami YTRadio 2.1 compilado de su código.** Con el código del juego oculto no lo mira nunca: leerlo por las tablas de páginas apaga la consola.
+- Los registros de Miami YTRadio y del menú también están en `/data/mod menu/` (`ytradio.log`, `ytradio-juego.log`, `menu.log`).
+- Probado solo en PC: `tests/firmware_test.c`, las pruebas de Open Leonida y 6 s de sonido entre las dos piezas sin cortes.
+
+## Novedades de la v27
+
+- En una consola 14.42 la v25 paso la prueba de escritura, pero al cerrar el juego ya no respondian ni el cargador de
+  ELF (puerto 9021) ni ps5debug, y no se envio ninguna pieza. No se sabe aun por que. Ahora, si el 9021 no responde, el
+  lanzador arranca su propia copia del cargador (ps5-payload-dev/elfldr, GPL-3.0, en `src/third_party/elfldr`). Si esa
+  tampoco responde, mete la pieza directamente en un proceso nuevo (`src/svc/own_loader.c`).
+- `radio.log` apunta cuando esos puertos dejan de responder, y el numero de error.
+- Si `escritura-14.txt` dice `bien` para la misma copia del juego y el mismo firmware, se salta el paso 1.
+  `entrada-14.txt` se queda en `dentro` si la consola se apago con las piezas puestas: entonces se repite el paso 1.
+- Miami YTRadio en 14.xx va con el juego ya abierto y revisado, y solo en 01.002.001.
+- Si el juego no responde, el registro dice donde esta cargado y que contesta cada lectura.
+- Pruebas: `tests/own_loader_test.c`, `tests/firmware_test.c`.
+
+## Novedades de la v26
+
+- **Avisos claros en 14.xx.** El juego se abre dos veces: la primera solo se revisa y en la segunda entran los mods. Los avisos dicen ahora "PASO 1 de 2" y "PASO 2 de 2", y el segundo se repite cada minuto, hasta tres veces, si el juego sigue cerrado.
+
+## Novedades de la v25
+
+- **Prueba de escritura en 14.xx.** Una consola con 14.42 ya mostró que el código del juego se lee por mdbg aunque el mapa de memoria diga "solo ejecución". Falta saber si se deja escribir. En un inicio limpio, el lanzador lee todas las páginas del código, escribe 16 bytes en el final sin usar y los deja como estaban (`src/svc/firmware.c`, `fw_game_try`). Solo si eso va bien entran el generador, la radio y el menú en el inicio siguiente.
+- **Cada paso queda en disco antes de hacerse.** Si la consola se reinicia, `/data/mod menu/` dice en qué paso fue. La prueba no se repite sola: para volver a intentarla, borra `/data/mod menu/escritura-14.txt`.
+- **`PRUEBA-GENERADOR.elf`** (`make prueba2`), para otras personas con 14.xx: la prueba anterior y el generador, sin Lossless.dll, sin menú y sin radio. El generador se compila con `NODLL=1` y `-DPROC_WRITE_STEPS_ON=1` (`native/m2r/proc_write.h`), que apunta cada escritura en `pasos-14.log`.
+- En 13.60 y anteriores no cambia nada.
+
+## Novedades de la v24
+
+- **Firmware 14.23, 14.40 y 14.42.** Antes no salía nada: el arranque del SDK termina el payload sin avisar en un firmware que no conoce, y las partes llegaban a la 14.22 (ps5debug-NG 1.3.3 y el módulo de radio de YTRadio, a la 13.60). El lanzador y Spotless se compilan con el SDK del 27-12-2026. Las partes ya compiladas se amplían con `menu/firmware_14.py`. En 13.60 y anteriores siguen eligiendo lo mismo que antes.
+- **ps5debug-NG 1.3.5** (compilado de su código con clang 18.1.3) en 14.xx; en los demás firmwares sigue la 1.3.3 de siempre.
+- **En 14.xx se revisa el juego antes de tocarlo.** Ese firmware puede proteger el código del juego, y leerlo o escribirlo por otra vía puede reiniciar la consola. El lanzador lee unos bytes solo por mdbg (`src/svc/firmware.c`), sin fiarse del mapa de memoria, que marca "solo ejecución" también en copias que sí se dejan leer ([ViceTuner #132](https://github.com/HSgod/ViceTuner/issues/132)). Si está abierto, pide cerrar y volver a abrir el juego, y entonces entran el generador, la radio y el menú. Si está protegido, avisa y no toca nada.
+- **Firmware más nuevo que 14.42:** sale un aviso y queda en `/data/mod menu/arranque.log` (`src/svc/firmware_start.c`).
+- `PRUEBA-FIRMWARE.elf` (`make prueba`): prueba pequeña que solo lee, sin otros programas dentro. Prueba en PC: `tests/firmware_test.c`.
+- Compilar con el SDK actual: `PS5_PAYLOAD_SDK` con un `crt1.o` que conozca la 14.42.
+
 ## Novedades de la v23
 
 - **Menú en español siempre.** El ELF de Open Leonida trae los textos en español, pero solo los ponía si existía `/data/openleonida/es.txt`. Ahora los pone sin ese archivo (1 byte, `menu/open_leonida_radio.py`). Los nombres propios de coches, efectos y emisoras siguen como en el juego.
@@ -98,7 +174,7 @@ Nada modifica los archivos del juego: todo vive en memoria y desaparece al reini
 - **Radio en 01.003.001:** como YTRadio solo conoce la 002, en la 003 suena la radio propia de GTA6-FM (música de `/data/gta6-fm` o USB y `stations.txt`), en vehículo, sin escribir en el juego. L3 + izquierda: siguiente (dirección candidata). No aparece en la rueda ni silencia la radio del juego.
 - **Registros** del lanzador, cargador e informe en `/data/mod menu/`.
 
-## v10, prueba para 01.003.001 (`TODO-EN-UNO-V23-PRIVADO.elf`)
+## v10, prueba para 01.003.001 (`TODO-EN-UNO-V27-PRIVADO.elf`)
 
 Como la v9, con 72 direcciones **candidatas** (emparejadas entre las dos versiones, sin probar en consola) encendidas en la 003 por grupos; el grupo `dudosas` va apagado. Informe: `/data/mod menu/informe003.txt`. Interruptores: `/data/mod menu/funciones003.txt`; si el juego se cierra hasta 30 s después de usar una nueva, su grupo se apaga solo para la siguiente vez. En la 002 es igual que la v9. Fuente: `menu/candidatas.py` y `menu/openleonida_prueba003.py` (tras `openleonida_sin_vipatch.py`).
 

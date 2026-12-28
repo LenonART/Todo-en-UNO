@@ -68,6 +68,7 @@ int vr_extra_running(int id) {
     __asm__(".section .rodata\n.global " #sym "_start\n.global " #sym "_end\n" \
             ".balign 16384\n" #sym "_start:\n.incbin \"" file "\"\n" #sym "_end:\n.previous\n")
 EMBED(vr_x_ps5debug, "extra/ps5debug.elf");
+EMBED(vr_x_ps5debug14, "extra/ps5debug14.elf");
 EMBED(vr_x_framegen, "extra/framegen.elf");
 EMBED(vr_x_menu,     "extra/menu.elf");
 EMBED(vr_x_ytradio,  "extra/ytradio.elf");
@@ -80,6 +81,7 @@ static struct { const char *name; uint8_t *b, *e; int sent, keep; } X[] = {
     [VR_X_FRAMEGEN] = { "framegen", vr_x_framegen_start, vr_x_framegen_end, 0, 1 },
     [VR_X_MENU]     = { "menu",     vr_x_menu_start,     vr_x_menu_end,     0, 1 },
     [VR_X_YTRADIO]  = { "ytradio",  vr_x_ytradio_start,  vr_x_ytradio_end,  0, 1 },
+    [VR_X_PS5DEBUG14] = { "ps5debug (14.xx)", vr_x_ps5debug14_start, vr_x_ps5debug14_end, 0, 0 },   /* 1.3.5; the older one ends before main there */
 };
 
 /* 1 if the file at path holds exactly these n bytes. */
@@ -145,6 +147,11 @@ int vr_extra_launch(int id, void (*log)(const char *)) {
     return 0;
 }
 
+const uint8_t *vr_extra_bytes(int id, size_t *n) {
+    *n = X[id].b ? (size_t)(X[id].e - X[id].b) : 0;
+    return X[id].b;
+}
+
 /* Sends the bundled ELF with n bytes changed at file offset at. Our copy stays as it is, and in memory. */
 int vr_extra_send_with(int id, size_t at, const void *with, size_t n, void (*log)(const char *)) {
     char m[160];
@@ -198,6 +205,7 @@ int vr_extra_relaunch(int id, void (*log)(const char *)) {
 
 #else
 int vr_extra_bundled(int id) { (void)id; return 0; }
+const uint8_t *vr_extra_bytes(int id, size_t *n) { (void)id; *n = 0; return NULL; }
 int vr_extra_launch(int id, void (*log)(const char *)) { (void)id; (void)log; return -1; }
 int vr_extra_relaunch(int id, void (*log)(const char *)) { (void)id; (void)log; return -1; }
 int vr_extra_send_with(int id, size_t at, const void *with, size_t n, void (*log)(const char *)) { (void)id; (void)at; (void)with; (void)n; (void)log; return -1; }

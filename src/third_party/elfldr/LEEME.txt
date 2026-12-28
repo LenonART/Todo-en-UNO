@@ -1,0 +1,2 @@
+ps5-payload-dev/elfldr, commit 569a642 (GPL-3.0, John Tornblom), sin main.c ni bootstrap.c.
+Unico cambio: log.h, con VR_LAUNCHER sus mensajes van a radio.log. Se usa cuando el puerto 9021 deja de responder.

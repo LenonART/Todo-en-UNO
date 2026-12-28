@@ -18,6 +18,9 @@ void vr_klock_start(void) {
     pthread_mutexattr_destroy(&a);
     g_on = 1;
 }
+/* For a job that also uses kernel calls without a wrapper of their own (own_loader.c). */
+void vr_klock_hold(void) { if (g_on) pthread_mutex_lock(&g_k); }
+void vr_klock_release(void) { if (g_on) pthread_mutex_unlock(&g_k); }
 #define LOCKED(type, name, params, args)                 \
     type __real_##name params;                           \
     type __wrap_##name params {                          \

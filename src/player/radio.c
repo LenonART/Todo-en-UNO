@@ -23,17 +23,22 @@
 #include <sys/stat.h>
 #include <netinet/in.h>
 #include <arpa/inet.h>
+#include "../svc/own_loader.h"
 #include "decoders.h"
 #include "stream.h"
 #include "game.h"
+#include <ps5/kernel.h>
+#include "firmware.h"
 #include "spotify.h"
 #include "../svc/svc_inject.h"
 #include "../svc/spotless_launch.h"
 #include "../svc/extras.h"
 #include "menu_log.h"
 #include "menu_side.h"
-#ifdef VR_EXTRAS
+#include "route.h"
 #include "../svc/menu_room.h"
+#include "../svc/menu_given.h"
+#ifdef VR_EXTRAS
 #endif
 
 #define LOG_DIR "/data/mod menu"
@@ -61,6 +66,7 @@ static int g_sock = -1, g_logsock = -1;
 static struct sockaddr_in g_to;
 static uint32_t g_seq;
 
+static int g_fw14;   /* firmware 14.xx (firmware.h) */
 static void L(const char *fmt, ...) {
     if (!g_log) return;
     struct timespec ts;
@@ -72,6 +78,7 @@ static void L(const char *fmt, ...) {
     va_end(a);
     fputc('\n', g_log);
     fflush(g_log);
+    if (g_fw14) fsync(fileno(g_log));   /* 14.xx: a console that restarts must leave its last step on disk */
 }
 static void Ls(const char *s) { L("%s", s); }
 
@@ -809,8 +816,74 @@ static void step(const char *msg) {
     L("STEP %s", msg);
     show(msg);
 }
+/* Firmware 14.xx (firmware.h): the generator, the radio and the menu wait until the game's code was seen to be open. */
+static int g_fw14_go;   /* seen readable in this session: the parts may be sent before the next start */
+static struct fw_gate g_gate;
+static int g_hidden;   /* this start of the game hides its code: only the menu goes in */
+/* The short file for the player to send: what became of each part (route.h). Written whole each time. */
+#define REPORT_FILE LOG_DIR "/estado.txt"
+static struct report g_report;
+static pthread_mutex_t g_report_lock = PTHREAD_MUTEX_INITIALIZER;
+static void report_write(void) {
+    char b[1024];
+    const int n = report_text(&g_report, b, sizeof b);
+    FILE *f = fopen(REPORT_FILE, "w");
+    if (!f) return;
+    fwrite(b, 1, n < (int)sizeof b ? (size_t)n : sizeof b - 1, f);
+    fclose(f);
+}
+static void report(enum part p, const char *fmt, ...) {
+    pthread_mutex_lock(&g_report_lock);
+    va_list a;
+    va_start(a, fmt);
+    vsnprintf(g_report.part[p], sizeof g_report.part[p], fmt, a);
+    va_end(a);
+    for (char *c = g_report.part[p]; *c; c++) if (*c == '\n') *c = ' ';
+    report_write();
+    pthread_mutex_unlock(&g_report_lock);
+}
+/* On some consoles the game is loaded at another address every time. The generator's part for any game finds its way there; Miami
+ * YTRadio and game.c do not, so the radio goes through the menu and the menu finds the session by itself. */
+#ifdef VR_EXTRAS
+void vr_klock_hold(void);
+void vr_klock_release(void);
+#else
+static void vr_klock_hold(void) {}
+static void vr_klock_release(void) {}
+#endif
+static intptr_t game_base(pid_t pid) {
+    vr_klock_hold();   /* it reads the kernel without the lock's wrappers (klock.c), and several threads ask */
+    const intptr_t at = fw_game_base(pid);
+    vr_klock_release();
+    return at;
+}
+static int game_moved(pid_t pid) {
+    if (pid <= 0 || game_base(pid) == FW_USUAL_BASE) return 0;
+    if (g_fw14) return 1;
+    sleep(1);   /* below 14.00 no console showed this yet: one odd answer while the game starts is not enough */
+    return game_base(pid) != FW_USUAL_BASE;
+}
+#define YT_MENU_ONLY "/data/vi-ytm/solo-menu.txt"   /* there: YTRadio never looks at the game, its sound goes to the menu */
+static void ytradio_menu_only(int on) {
+    remove(YT_MENU_ONLY);
+    if (!on) return;
+    mkdir("/data/vi-ytm", 0777);
+    FILE *f = fopen(YT_MENU_ONLY, "w");
+    if (f) fclose(f);
+    else L("ytradio: could not write " YT_MENU_ONLY);
+}
+
 static void launch_extras(void) {
     if (!vr_extra_bundled(VR_X_PS5DEBUG)) return;
+    char fw[8];
+    fw_text(kernel_get_fw_version(), fw);
+    const enum route way = route_for(kernel_get_fw_version());
+    g_fw14 = way == ROUTE_14;
+    L("firmware %s (0x%08x): %s", fw, kernel_get_fw_version(),
+      g_fw14 ? "route 14.xx, the game is looked at first" : "classic route, the order, waits and memory of v22");
+    snprintf(g_report.head, sizeof g_report.head, "Todo en UNO v32, firmware %s, %s", fw, route_name(way));
+    report(PART_GAME, "aun no se ha abierto");
+    if (!g_fw14) ytradio_menu_only(0);   /* the radio looks at the game by itself here */
     int open = game_find_any_gta() > 0;
     /* v5 and v6 had the generator switch its TRAINER on for 01.003.001; Open Leonida does that job now */
     remove(MENU_IN_FG);
@@ -824,21 +897,32 @@ static void launch_extras(void) {
         if (f) fclose(f);
         L("shared game: %s", f ? "the generator goes around YTRadio" : "could not write " SHARED_GAME);
     } else remove(SHARED_GAME);
-    step("Todo en UNO: arrancando, paso a paso");
+    char first[96];
+    snprintf(first, sizeof first, "Todo en UNO: firmware %s, %s\nArrancando paso a paso", fw, route_name(way));
+    step(first);
     if (vr_ps5debug_running()) L("ps5debug: already running, not launched again");
     else if (!g_ps5debug) L("ps5debug: off in radio.txt");
-    else if (vr_extra_launch(VR_X_PS5DEBUG, Ls)) g_problem = "ps5debug";
+    else if (vr_extra_launch(g_fw14 ? VR_X_PS5DEBUG14 : VR_X_PS5DEBUG, Ls)) g_problem = "ps5debug";
     else {
         int up = 0;
         for (int i = 0; i < 40 && !up; i++) { usleep(500000); up = vr_ps5debug_running(); }
         L("ps5debug: %s", up ? "listening on port 744" : "no answer on port 744 after 20 s");
         if (!up) g_problem = "ps5debug";
     }
+    report(PART_DEBUG, vr_ps5debug_running() ? "listo" : g_ps5debug ? "no respondio" : "apagado en radio.txt");
     step(vr_ps5debug_running() ? "1/4 debug NG: listo" : g_ps5debug ? "1/4 debug NG: NO respondio" : "1/4 debug NG: apagado en radio.txt");
     if (g_ytradio) {
         const int r = vr_spotless_launch(g_spotless, Ls);
+        report(PART_SPOTLESS, r < 0 ? "no se pudo lanzar" : r ? "enviado" : "ya estaba instalado");
         step(r < 0 ? "2/4 Spotless: NO se pudo lanzar" : r ? "2/4 Spotless: enviado" : "2/4 Spotless: ya estaba instalado");
         sleep(3);
+    }
+    if (g_fw14 && !open && fw_known_copy(kernel_get_fw_version(), Ls)) g_fw14_go = 1;   /* straight to the next start */
+    if (g_fw14 && !g_fw14_go) {
+        L("firmware 14.xx: generator, radio and menu not sent yet");
+        report(PART_FRAMEGEN, "en espera, primero se revisa el juego");
+        step("3/4 generador: en espera, primero reviso el juego (firmware 14.xx)");
+        return;
     }
     if (g_framegen) {
         if (open) {
@@ -854,23 +938,29 @@ static void launch_extras(void) {
             sleep(3);
         }
     }
+    report(PART_FRAMEGEN, !g_framegen ? "apagado en radio.txt" : vr_extra_running(VR_X_FRAMEGEN) ? "listo, espera al juego" : "no quedo listo");
     step(!g_framegen ? "3/4 generador: apagado en radio.txt" : vr_extra_running(VR_X_FRAMEGEN) ? "3/4 generador: listo" : "3/4 generador: NO esta listo");
     /* The radio is Miami YTRadio: it hooks the same wheel sites and hidden station as our own
        game hooks, so with it on GTA6-FM installs nothing in the game (see main). */
-    if (g_ytradio && vr_extra_running(VR_X_YTRADIO)) L("ytradio: already running, not launched again");
+    if (g_ytradio && g_fw14) L("ytradio: sent once the game is open and was looked at");
+    else if (g_ytradio && vr_extra_running(VR_X_YTRADIO)) L("ytradio: already running, not launched again");
     else if (g_ytradio && vr_extra_launch(VR_X_YTRADIO, Ls)) g_problem = "la radio no se pudo lanzar";
+    if (g_ytradio && !g_fw14) report(PART_RADIO, g_problem && strstr(g_problem, "radio") ? "no se pudo lanzar" : "enviada, espera al juego");
 }
 
+static char g_fg_report[65536];   /* the menu thread's own, as fg_report_done last read it */
+static int fg_report_says(const char *what) { return strstr(g_fg_report, what) != NULL; }
 /* 1 when the generator's report, written since the game opened, says it is done */
 static int fg_report_done(time_t since) {
-    static char b[65536];
+    char *const b = g_fg_report;
+    b[0] = 0;
     struct stat st;
     int fd = open(FG_REPORT, O_RDONLY);
     if (fd < 0) return 0;
     ssize_t n = 0;
     if (!fstat(fd, &st) && st.st_mtime >= since) {
-        if (st.st_size > (off_t)sizeof b - 1) lseek(fd, -(off_t)(sizeof b - 1), SEEK_END);
-        n = read(fd, b, sizeof b - 1);
+        if (st.st_size > (off_t)sizeof g_fg_report - 1) lseek(fd, -(off_t)(sizeof g_fg_report - 1), SEEK_END);
+        n = read(fd, b, sizeof g_fg_report - 1);
     }
     close(fd);
     if (n <= 0) return 0;
@@ -915,7 +1005,8 @@ static void mirror_logs(void) {
     mirror_dir(MIRROR_FG, "");
     mirror_dir(MIRROR_OTHER, "otros-juegos-");
     mirror_one(MIRROR_SPOTLESS, LOG_DIR "/spotless-watcher.log");
-    mirror_one(MENU_LOG, LOG_DIR "/menu-openleonida.log");
+    mirror_one("/data/vi-ytm/payload.log", LOG_DIR "/ytradio-juego.log");
+    mirror_one("/data/vi-ytm/radio.log", LOG_DIR "/ytradio.log");
 }
 static void *mirror_thread(void *arg) {
     (void)arg;
@@ -987,17 +1078,20 @@ static void menu_result(int pid) {
         const enum menu_log r = menu_log_read(b, (int)(now_s() - changed), last, sizeof last);
         if (r == MENU_LOG_IN) {
             L("menu: in the game after %d s", (int)(now_s() - start));
+            report(PART_MENU, "dentro del juego");
             snprintf(m, sizeof m, "4/4 mod menu OK. Todo listo\nOpen Leonida: %s\nFrame Gen: %s", menu_howto(), fg_howto());
             show(m);
             return;
         }
         if (game_find_any_gta() != pid) {
             L("menu: the game closed while it was going in (last: %s)", last);
+            report(PART_MENU, "el juego se cerro al cargarlo (ultimo: %s)", last);
             show("4/4 mod menu FALLO: el juego se cerro al cargarlo");
             return;
         }
         if (r == MENU_LOG_FAILED) {
             L("menu: not in (last: %s)", last[0] ? last : "nothing written");
+            report(PART_MENU, "no entro: %s", last[0] ? last : "sin respuesta");
             snprintf(m, sizeof m, "4/4 mod menu FALLO: %s", last[0] ? last : "sin respuesta");
             show(m);
             return;
@@ -1016,41 +1110,117 @@ static int menu_sound_ready(int pid) {
         v = game_sound_slot(pid);
     }
     L("menu: sound slot: %s", v == SOUND_GAME ? "the game's own" : v == SOUND_YTRADIO ? "Miami YTRadio, the menu goes on top" : "unknown");
+    if (!game_is_0103(pid)) report(PART_RADIO, v == SOUND_YTRADIO ? "dentro del juego" : v == SOUND_GAME ? "no entro en el juego" : "otra herramienta tiene el sonido");
     return v == SOUND_OTHER ? -1 : 0;
 }
-/* Gets the menu its memory first and hands it over: allocateInGame, the first routine of its loader, becomes
- * "mov rax, address; mov dl, 1; ret". Without it the loader goes as it is and asks by itself. */
-#define MENU_ALLOC_AT 0x4000   /* in extra/menu.elf */
+/* The menu brings memory of its own (its loader shares some of its with the game). Below 14.00 it is first given direct
+ * memory of the game, which is what worked in v22; with none it goes as it is. */
 static int menu_send(int pid) {
 #ifdef VR_EXTRAS
-    const uint64_t at = vr_menu_room(pid, game_is_0103(pid), Ls);
-    if (at) {
-        uint8_t give[13] = { 0x48, 0xB8, [10] = 0xB2, 0x01, 0xC3 };
-        memcpy(give + 2, &at, 8);
-        return vr_extra_send_with(VR_X_MENU, MENU_ALLOC_AT, give, sizeof give, Ls);
+    size_t n = 0;
+    const uint8_t *elf = vr_extra_bytes(VR_X_MENU, &n);
+    const size_t place = !g_fw14 && elf && !game_moved(pid) ? menu_given_at(elf, n) : 0;
+    if (place) {
+        const struct menu_given give = { vr_menu_room(pid, game_is_0103(pid), Ls), MENU_ROOM_SIZE };
+        if (give.address) return vr_extra_send_with(VR_X_MENU, place, &give, sizeof give, Ls);
+        L("menu: no memory of the game, its loader brings its own");
     }
 #endif
-    (void)pid;
-    L("menu: no memory of ours, its loader asks by itself");
     return vr_extra_send_with(VR_X_MENU, 0, "", 0, Ls);
+}
+/* A copy whose code the console hides (a bought one on 14.xx). Only the menu knows a way in that leaves the code alone:
+ * its own loader waits for story mode, asks kstuff and says so on the screen when it does not answer. */
+static void menu_alone(int pid) {
+    L("menu: sent, it finds the game and waits for story mode by itself (pid %d)", pid);
+    menu_side();
+    remove(MENU_LOG);
+    if (menu_send(pid)) show("Mod menu: no se pudo lanzar");
+    else menu_result(pid);
+}
+#define FG_ANY_REPORT  MIRROR_OTHER "/ps5-fg-global.txt"
+#define FG_ANY_WAIT_S  150
+#define FG_MOVED_OPTICAL "/data/frame gen next by LenonART/ps5-fg-moved-optico-v30"   /* moved.h in the generator: the full one failed there */
+#define FG_REACH 0x71838000   /* moved.h mv_reach: the whole game below 2 GiB */
+/* The generator's part for any game: it goes in some 20 s after the game registers its picture. -1 closed, 0 not in, 1 in */
+static int fg_any_result(int pid) {
+    static char b[32768];
+    for (const double from = now_s(); now_s() - from < FG_ANY_WAIT_S; sleep(2)) {
+        size_t n = 0;
+        FILE *f = fopen(FG_ANY_REPORT, "r");
+        if (f) {
+            n = fread(b, 1, sizeof b - 1, f);
+            fclose(f);
+        }
+        b[n] = 0;
+        if (game_find_any_gta() != pid) return -1;
+        const enum fg_any r = fg_any_read(b);
+        if (r != FG_ANY_BUSY) return r == FG_ANY_IN;
+    }
+    return 0;
+}
+/* A copy at another address whose code can be read and written: generator (for any game) first, then the menu. */
+static void menu_moved(int pid) {
+    L("moved copy: pid %d at %#lx", pid, (unsigned long)game_base(pid));
+    const time_t opened = time(NULL) - 60;
+    if (g_framegen && g_fg_sent && game_base(pid) < FG_REACH && access(FG_MOVED_OPTICAL, F_OK)) {
+        /* the full one: it goes in once the world is there, and says "done" either way */
+        L("moved copy: waiting for the full generator");
+        const double from = now_s();
+        int done = 0;
+        while (!(done = fg_report_done(opened)) && now_s() - from < MENU_OPEN_FG_WAIT_S) {
+            sleep(2);
+            if (game_find_any_gta() != pid) { L("menu: the game closed before the generator was in"); return; }
+        }
+        const int in = done && fg_report_says("module loader returned 0");
+        report(PART_FRAMEGEN, in ? "completo, dentro del juego" : done ? "no entro (ps5-fg-loader.txt)" : "no ha terminado");
+        L("moved copy: full generator %s", in ? "in" : done ? "not in, see ps5-fg-loader.txt" : "has not said it is done");
+        char m[200];
+        snprintf(m, sizeof m, in ? "3/4 generador completo dentro\nPara abrir su menu: %s" : "3/4 generador completo: no entro en este inicio%.0s", fg_howto());
+        show(m);
+        sleep(MENU_FG_SETTLE_S);
+    } else if (g_framegen && g_fg_sent) {
+        const int in = fg_any_result(pid);
+        if (in < 0) { L("menu: the game closed before the generator was in"); return; }
+        report(PART_FRAMEGEN, in ? "flujo optico, dentro del juego" : "no entro (otros-juegos-ps5-fg-global.txt)");
+        L("moved copy: generator %s", in ? "in" : "not in, see otros-juegos-ps5-fg-global.txt");
+        if (!access(FG_MOVED_OPTICAL, F_OK)) L("moved copy: optical flow, the full generator failed here before (delete " FG_MOVED_OPTICAL " to try it again)");
+        show(in ? "3/4 generador dentro (flujo optico x2)\nAhora va el menu. Entra en modo historia"
+                : "3/4 generador: no entro en este inicio\nAhora va el menu. Entra en modo historia");
+        sleep(5);
+    }
+    if (game_find_any_gta() == pid) menu_alone(pid);
 }
 static void *menu_thread(void *arg) {
     struct menu_state st = {0};
     time_t opened = 0;
-    int pid = 0, told = 0, said = 0;
+    int pid = 0, told = 0, said = 0, hidden_done = 0, moved_done = 0;
     double since = 0, logged = 0;
     (void)arg;
     for (;; sleep(2)) {
         struct menu_seen g;
+        const int hidden = g_fw14 ? __atomic_load_n(&g_hidden, __ATOMIC_ACQUIRE) : 0;
+        if (hidden && hidden != hidden_done) {
+            hidden_done = hidden;   /* never twice into the same game */
+            menu_alone(hidden);
+            continue;
+        }
+        if (g_fw14 && !fw_gate_menu(&g_gate, g_gate.pid)) continue;
+        const int any = game_find_any_gta();
+        if (game_moved(any)) {   /* game.c looks at the usual place: never here */
+            if (any != moved_done) moved_done = any, menu_moved(any);
+            continue;
+        }
         game_menu_look(&g);
         g.wait_framegen = g_framegen && g_fg_sent;
         if (g.pid != pid) pid = g.pid, opened = time(NULL) - 4;
+        g.classic = !g_fw14;
         g.fg_done = g.pid && g.wait_framegen && fg_report_done(opened);
         if (g.pid && !since) since = logged = now_s(), told = 0;
         if (!g.pid) since = 0;
         if (g.fg_done && said != g.pid) {
             char m[200];
             said = g.pid;
+            report(PART_FRAMEGEN, fg_report_says("module loader returned 0") ? "dentro del juego" : "termino, pero no dice que entrara (ps5-fg-loader.txt)");
             snprintf(m, sizeof m, "Frame Gen activo\nPara abrir su menu: %s", fg_howto());
             show(m);
         }
@@ -1059,6 +1229,8 @@ static void *menu_thread(void *arg) {
             logged = now_s();
             L("menu: waiting, %d s: version %d, session %d, generator %s", (int)(logged - since), g.version_ok, g.session,
               !g.wait_framegen ? "not awaited" : g.fg_done ? "done" : "not done");
+            report(PART_MENU, "esperando %d s: version %s, partida %s, generador %s", (int)(logged - since), g.version_ok ? "reconocida" : "aun no reconocida",
+                   g.session ? "abierta" : "aun no vista", !g.wait_framegen ? "no se espera" : g.fg_done ? "terminado" : "sin terminar");
             if (logged - since >= 60 && told++ < 4) {
                 show(!g.session ? "4/4 mod menu: esperando, aun no veo la partida" : "4/4 mod menu: esperando al generador");
             }
@@ -1070,6 +1242,7 @@ static void *menu_thread(void *arg) {
             L("menu: session open (pid %d)", g.pid);
             if (menu_sound_ready(g.pid)) {
                 L("menu: not sent, nothing written");
+                report(PART_MENU, "no se envio: otra herramienta ocupa el sonido del juego");
                 show("4/4 mod menu FALLO: otra herramienta ocupa el sonido del juego");
                 st.over = 1;
                 break;
@@ -1085,12 +1258,13 @@ static void *menu_thread(void *arg) {
             show("4/4 mod menu listo");
             break;
         case MENU_FAILED:
-            L("menu: not in the game after %d s, see menu-openleonida.log", MENU_CHECK_S);
+            L("menu: not in the game after %d s, see menu.log", MENU_CHECK_S);
             show("Mod Menu: no entro en el juego (carpeta /data/mod menu)");
             break;
         case MENU_OPEN_LEONIDA: break;   /* v9: one menu for both versions, this does not happen */
         case MENU_OTHER_VERSION:
             L("menu: this game is not GTA VI 01.002.001 as shipped: not sent, nothing written");
+            report(PART_MENU, "version del juego no reconocida, no se envio nada");
             show("4/4 mod menu: no reconozco esta version del juego");
             break;
         }
@@ -1115,7 +1289,9 @@ static int watch_lock(void) {
 
 /* The game closed: the radio ends with it, so it is sent again now (and the generator if it is not there),
    before the next start. Nothing is sent twice: each one is checked first (port or lock). */
+#define FW14_STEP2 "PASO 2 de 2: abre GTA VI OTRA VEZ y entra en partida\nAhora si entran los mods"
 static void rearm_extras(void) {
+    if (g_fw14 && !g_fw14_go) { L("firmware 14.xx: no parts wait for the next start (it is looked at again)"); return; }
     /* The generator is a resident launcher: it arms itself again. Sent here only if it was never sent (the game was
        open at the start) or its process is gone; a second copy would end the first one. */
     if (g_framegen) {
@@ -1125,12 +1301,14 @@ static void rearm_extras(void) {
         else { g_fg_sent = 1; sleep(10); }
     }
     if (g_ytradio) {
-        if (vr_extra_running(VR_X_YTRADIO)) L("ytradio: still running, it takes the next start");
+        if (g_fw14) L("ytradio: sent once the game is open and was looked at");
+        else if (vr_extra_running(VR_X_YTRADIO)) L("ytradio: still running, it takes the next start");
         else if (vr_extra_relaunch(VR_X_YTRADIO, Ls)) notify("Miami YTRadio: no se pudo relanzar (carpeta /data/mod menu)");
     }
     if (g_ps5debug && !vr_ps5debug_running()) L("ps5debug: port 744 no longer answers (not sent again)");
     L("NOTE ready for the next start");
-    show("Todo en UNO listo para la proxima partida");
+    if (g_fw14) show(FW14_STEP2);
+    else show("Todo en UNO listo para la proxima partida");
 }
 
 /* The radio of 01.003.001. Miami YTRadio only knows 01.002.001, so this is GTA6-FM's own player: local music and
@@ -1187,23 +1365,78 @@ static void radio_0103(pid_t pid) {
     L("radio 003: off");
 }
 
+/* 14.xx, once per start of the game */
+static void look_at_code(pid_t pid) {
+    if (!fw_gate_due(&g_gate, pid, g_fw14_go, now_s())) return;
+    /* a start that has the parts in it is only looked at: the write test is for a clean one */
+    const enum fw_code c = g_gate.armed ? fw_game_code(pid) : fw_game_try(pid, Ls);
+    if (fw_gate_step(&g_gate, c, now_s()) == FW_NOTHING) return;
+    char m[200];
+    g_fw14_go = g_gate.open;
+    L("firmware 14.xx: pid %d, code %d (%s), parts %s", (int)pid, (int)c, fw_code_text(c), g_gate.armed ? "already in this start" : "not in this start");
+    if (!g_gate.open) fw_game_facts(pid, Ls);
+    report(PART_GAME, "revisado: %s", fw_code_text(c));
+    const int v = fw_game_version(pid), hidden = c == FW_CODE_PROTECTED && v, link = hidden || v != 2 || game_moved(pid);
+    if (g_ytradio && ((g_gate.open && g_gate.armed) || hidden)) {
+        /* its hooks are for 01.002.001; everywhere else it only gives its sound to the menu's own station */
+        if (vr_extra_running(VR_X_YTRADIO)) L("ytradio: already running");
+        else {
+            ytradio_menu_only(link);
+            L("ytradio: %s", link ? "for the menu's station only" : "into the game");
+            report(PART_RADIO, link ? "enviada, suena por la emisora del menu" : "enviada");
+            if (vr_extra_relaunch(VR_X_YTRADIO, Ls)) show("Miami YTRadio: no se pudo lanzar (carpeta /data/mod menu)");
+        }
+    }
+    if (hidden) {
+        report(PART_FRAMEGEN, "no puede entrar, el juego oculta su codigo");
+        L("protected copy of 01.00%d.001 at %#lx: the generator cannot go in, the menu can", v, (unsigned long)game_base(pid));
+        show("Copia protegida: el generador no puede entrar\nEl menu si, con kstuff cargado. Entra en modo historia");
+        __atomic_store_n(&g_hidden, (int)pid, __ATOMIC_RELEASE);
+        return;
+    }
+    if (g_gate.open && g_gate.armed) return;
+    if (g_gate.open) snprintf(m, sizeof m, "PASO 1 de 2 listo. AUN NO hay mods en el juego\nCierra GTA VI del todo y espera el aviso del paso 2");
+    else snprintf(m, sizeof m, "Firmware 14.xx, juego: %s%s", fw_code_text(c), c == FW_CODE_PROTECTED ? "\nVersion del juego desconocida, no entra nada" : "");
+    show(m);
+}
+
 static void stay_resident(void) {
     pid_t seen = game_find_any_gta();
-    int miss = 0;
+    int miss = 0, told = g_fw14_go ? 0 : 3, inside = 0;
+    double closed = now_s(), in_since = 0;
     L("resident: watching GTA VI (now %s)", seen > 0 ? "open" : "closed");
     for (;;) {
         sleep(2);
         pid_t p = game_find_any_gta();
+        if (g_fw14) vr_loader_watch();   /* it takes both ports for a moment to look: not on consoles that never needed it */
+        if (inside && (p <= 0 || now_s() - in_since >= 120)) {   /* the console is still here */
+            inside = 0;
+            fw_known_done();
+        }
         if (p > 0) {
-            if (p != seen) L("game: GTA VI open (pid %d)", (int)p);
+            if (p != seen) {
+                L("game: GTA VI open (pid %d)", (int)p);
+                report(PART_GAME, "abierto (pid %d)", (int)p);
+                if (g_fw14 && g_fw14_go) fw_known_begun(), inside = 1, in_since = now_s();
+            }
             seen = p;
             miss = 0;
+            if (g_fw14) look_at_code(p);
             (void)radio_0103;   /* v17: the 01.003.001 radio is off, this thread does not look into the game */
         } else if (seen > 0 && ++miss >= 2) {   /* two looks in a row: not a passing sysctl error */
             L("game: GTA VI closed (pid %d)", (int)seen);
+            report(PART_GAME, "se cerro (pid %d)", (int)seen);
             seen = 0;
             miss = 0;
+            if (g_fw14) (void)fw_gate_due(&g_gate, 0, 0, now_s());   /* forget that start */
             rearm_extras();
+            told = g_fw14_go ? 0 : 3;
+            closed = now_s();
+        } else if (g_fw14 && seen <= 0 && told < 3 && now_s() - closed >= 60) {   /* the second start is easily missed */
+            told++;
+            closed = now_s();
+            L("firmware 14.xx: still waiting for the next start");
+            show(FW14_STEP2);
         }
     }
 }
@@ -1227,7 +1460,8 @@ int main(void) {
         if (!pthread_create(&m, NULL, mirror_thread, NULL)) pthread_detach(m);
     }
     g_start_time = now_s();
-    L(vr_extra_bundled(VR_X_YTRADIO) ? "Todo en UNO v23 (GTA6-FM v2.0)" : "GTA6-FM v2.0");
+    L(vr_extra_bundled(VR_X_YTRADIO) ? "Todo en UNO v32 (GTA6-FM v2.0)" : "GTA6-FM v2.0");
+    vr_loader_log(Ls);
     load_settings();
 
     /* First of all, also when GTA6-FM is already running: the generator has to be
@@ -1244,6 +1478,8 @@ int main(void) {
         L("ytradio on: GTA6-FM radio off, launcher done");
         char one[200];
         if (g_problem) snprintf(one, sizeof one, "Todo en UNO con un fallo: %s (carpeta /data/mod menu)", g_problem);
+        else if (g_fw14_go) snprintf(one, sizeof one, "Todo en UNO listo. Abre GTA VI y entra en partida\nEsta vez ya entran los mods");
+        else if (g_fw14) snprintf(one, sizeof one, "PASO 1 de 2: abre GTA VI y espera en el menu\nEn esta vez no entran mods, solo reviso el juego");
         else snprintf(one, sizeof one, g_menu ? "Abre el juego y entra en partida. Luego viene el 4/4" : "Todo en UNO listo. El menu esta apagado en radio.txt");
         L("NOTE %s", one);
         show(one);

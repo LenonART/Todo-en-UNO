@@ -13,6 +13,7 @@
 #include <netinet/in.h>
 #include <arpa/inet.h>
 #include "svc_inject.h"
+#include "own_loader.h"
 
 extern uint8_t vr_svc_elf_start[];
 extern uint8_t vr_svc_elf_end[];
@@ -51,6 +52,9 @@ int vr_service_alive(int wait_ms) {
     return ok;
 }
 
+#ifdef VR_EXTRAS
+int vr_send_to_loader(const uint8_t *b, size_t n) { return vr_loader_send(b, n); }
+#else
 int vr_send_to_loader(const uint8_t *b, size_t n) {
     int s = socket(AF_INET, SOCK_STREAM, 0);
     if (s < 0) return -1;
@@ -65,6 +69,7 @@ int vr_send_to_loader(const uint8_t *b, size_t n) {
     close(s);
     return off == n ? 0 : -1;
 }
+#endif
 
 static void quit_old_service(void) {
     int s = socket(AF_INET, SOCK_DGRAM, 0);

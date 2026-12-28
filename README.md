@@ -13,6 +13,8 @@
 
 Funciona en **todos los firmwares** de PS5 con jailbreak.
 
+> ⚠️ **No funciona con GTA VI comprado en la PlayStation Store (PSN).**
+
 | Parte | GTA VI 01.002.001 | GTA VI 01.003.001 |
 |---|---|---|
 | ps5debug-NG | ✅ Sí | ✅ Sí |

@@ -881,7 +881,7 @@ static void launch_extras(void) {
     g_fw14 = way == ROUTE_14;
     L("firmware %s (0x%08x): %s", fw, kernel_get_fw_version(),
       g_fw14 ? "route 14.xx, the game is looked at first" : "classic route, the order, waits and memory of v22");
-    snprintf(g_report.head, sizeof g_report.head, "Todo en UNO v32, firmware %s, %s", fw, route_name(way));
+    snprintf(g_report.head, sizeof g_report.head, "Todo en UNO v33, firmware %s, %s", fw, route_name(way));
     report(PART_GAME, "aun no se ha abierto");
     if (!g_fw14) ytradio_menu_only(0);   /* the radio looks at the game by itself here */
     int open = game_find_any_gta() > 0;
@@ -1460,7 +1460,7 @@ int main(void) {
         if (!pthread_create(&m, NULL, mirror_thread, NULL)) pthread_detach(m);
     }
     g_start_time = now_s();
-    L(vr_extra_bundled(VR_X_YTRADIO) ? "Todo en UNO v32 (GTA6-FM v2.0)" : "GTA6-FM v2.0");
+    L(vr_extra_bundled(VR_X_YTRADIO) ? "Todo en UNO v33 (GTA6-FM v2.0)" : "GTA6-FM v2.0");
     vr_loader_log(Ls);
     load_settings();
 

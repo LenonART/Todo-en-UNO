@@ -23,6 +23,8 @@ Funciona en **todos los firmwares** de PS5 con jailbreak.
 | Spotless | ✅ Sí | ✅ Sí |
 | Miami YTRadio (v3) | ✅ Sí | ⚠️ No del todo soportado |
 
+Idiomas: español, francés y portugués.
+
 ## Qué es
 
 **Todo en UNO** reúne en un solo payload todo lo que uso con GTA VI (PPSA38500 v01.002.001 y v01.003.001):
@@ -33,6 +35,14 @@ Funciona en **todos los firmwares** de PS5 con jailbreak.
 - **Sin choques de memoria**: cada parte usa su propia zona del juego.
 
 Nada modifica los archivos del juego: todo vive en memoria y desaparece al reiniciar.
+
+## Novedades de la v33
+
+- **Francés y portugués (de Brasil) en los dos menús**, además de español e inglés.
+  - **Mod Menu:** Ajustes, primera fila, "Idioma / Langue / Language". Cambia al momento. El buscador (R3) y las ayudas también van en el idioma elegido. `language` en `settings.ini`: 0 inglés, 1 español, 2 francés, 3 portugués. Textos en `base/lang/fr.json` y `pt.json`.
+  - **Frame Gen:** sigue el idioma del Mod Menu desde el siguiente inicio del juego, porque lee sus textos una vez por partida. En su fila de idioma, la tercera opción pasa a ser FRANÇAIS o PORTUGUÊS en lugar de ESPAÑOL. Con el Mod Menu en inglés, esa opción es el español. Si en esa fila se eligió inglés o chino, se queda así.
+- Los avisos de inicio en pantalla siguen en español.
+- Lo demás es igual que en la v32. Probado solo en PC.
 
 ## Novedades de la v32
 

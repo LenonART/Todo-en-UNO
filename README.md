@@ -23,7 +23,7 @@ Funciona en **todos los firmwares** de PS5 con jailbreak.
 | Spotless | ✅ Sí | ✅ Sí |
 | Miami YTRadio (v3) | ✅ Sí | ⚠️ No del todo soportado |
 
-Idiomas: español, francés y portugués.
+Idiomas de los menús: español, inglés, francés y portugués (de Brasil).
 
 ## Qué es
 

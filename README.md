@@ -25,6 +25,8 @@ Funciona en **todos los firmwares** de PS5 con jailbreak.
 
 Idiomas de los menús: español, inglés, francés y portugués (de Brasil).
 
+> 🛠️ **En desarrollo:** compatibilidad con **GTA VI 01.002.002** en **firmware 13.60**.
+
 ## Qué es
 
 **Todo en UNO** reúne en un solo payload todo lo que uso con GTA VI (PPSA38500 v01.002.001 y v01.003.001):

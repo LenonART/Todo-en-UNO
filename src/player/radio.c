@@ -881,7 +881,7 @@ static void launch_extras(void) {
     g_fw14 = way == ROUTE_14;
     L("firmware %s (0x%08x): %s", fw, kernel_get_fw_version(),
       g_fw14 ? "route 14.xx, the game is looked at first" : "classic route, the order, waits and memory of v22");
-    snprintf(g_report.head, sizeof g_report.head, "Todo en UNO v33, firmware %s, %s", fw, route_name(way));
+    snprintf(g_report.head, sizeof g_report.head, "Todo en UNO v35, firmware %s, %s", fw, route_name(way));
     report(PART_GAME, "aun no se ha abierto");
     if (!g_fw14) ytradio_menu_only(0);   /* the radio looks at the game by itself here */
     int open = game_find_any_gta() > 0;
@@ -1403,11 +1403,20 @@ static void look_at_code(pid_t pid) {
 static void stay_resident(void) {
     pid_t seen = game_find_any_gta();
     int miss = 0, told = g_fw14_go ? 0 : 3, inside = 0;
-    double closed = now_s(), in_since = 0;
+    double closed = now_s(), in_since = 0, looked = now_s();
+    int looks = 0;
     L("resident: watching GTA VI (now %s)", seen > 0 ? "open" : "closed");
     for (;;) {
         sleep(2);
         pid_t p = game_find_any_gta();
+        if (p > 0) looks = 0, looked = now_s();
+        else if (looks < 10 && now_s() - looked >= 60) {   /* a log that ends here has to say what the console was running */
+            char apps[300], m[400];
+            game_list_apps(apps, sizeof apps);
+            snprintf(m, sizeof m, "resident: GTA VI not seen, %d min. Running: %s", ++looks, apps);
+            L("%s", m);
+            looked = now_s();
+        }
         if (g_fw14) vr_loader_watch();   /* it takes both ports for a moment to look: not on consoles that never needed it */
         if (inside && (p <= 0 || now_s() - in_since >= 120)) {   /* the console is still here */
             inside = 0;
@@ -1460,7 +1469,7 @@ int main(void) {
         if (!pthread_create(&m, NULL, mirror_thread, NULL)) pthread_detach(m);
     }
     g_start_time = now_s();
-    L(vr_extra_bundled(VR_X_YTRADIO) ? "Todo en UNO v33 (GTA6-FM v2.0)" : "GTA6-FM v2.0");
+    L(vr_extra_bundled(VR_X_YTRADIO) ? "Todo en UNO v35 (GTA6-FM v2.0)" : "GTA6-FM v2.0");
     vr_loader_log(Ls);
     load_settings();
 

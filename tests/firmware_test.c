@@ -60,13 +60,16 @@ static int started(void) {
     if (fd >= 0) { (void)!read(fd, b, 15); close(fd); }
     return !strcmp(b, "empezada\n");
 }
-static intptr_t g_base = 0x400000;
+static intptr_t g_base = 0x400000, g_entry = 0x100;
 int mdbg_copyout(pid_t pid, intptr_t at, void *b, size_t n) {
     assert(pid == 50);
     const uint32_t rva = (uint32_t)(at - (g_base ? g_base : 0x400000));
     const int data = rva >= 0x9000000, ok = (data ? g_data : g_code) && !(g_shut && rva / 0x4000 == g_shut / 0x4000);
     if (ok || g_liar == 2) memset(b, ok ? 0x5a : 0, n);   /* 0x5a: also one of the fillings */
-    if (ok && rva == 0xA2CAFF0 && n == 8 && g_end == 0x8F6C000) memcpy(b, "\x30\x3b\xb5\x01\0\0\0\0", 8);
+    if (ok && rva == 0xA2CAFF0 && n == 8 && g_end == 0x8F6C000) {
+        const uint64_t v = (uint64_t)(g_base ? g_base : 0x400000) + 0x1753B30;   /* a pointer: it moves with the game */
+        memcpy(b, &v, 8);
+    }
     if (ok && rva == 0xA349AF8 && n == 4 && g_end == 0x8ECC000) memcpy(b, "ORBI", 4);
     if (ok && rva == g_end - 0x40 && n == 16) memcpy(b, g_tail, 16);
     return ok || g_liar ? 0 : -1;
@@ -83,7 +86,7 @@ int kernel_proc_copyin(pid_t pid, const void *b, intptr_t at, size_t n) { (void)
 intptr_t kernel_get_proc(pid_t pid) { (void)pid; return 1; }
 uint64_t kernel_get_ucred_authid(pid_t pid) { (void)pid; return 1; }
 intptr_t kernel_dynlib_mapbase_addr(pid_t pid, uint32_t h) { (void)pid; (void)h; return g_base; }
-intptr_t kernel_dynlib_entry_addr(pid_t pid, uint32_t h) { (void)pid; (void)h; return g_base + 0x100; }
+intptr_t kernel_dynlib_entry_addr(pid_t pid, uint32_t h) { (void)pid; (void)h; return g_base + g_entry; }
 int kernel_get_vmem_protection(pid_t pid, intptr_t at, size_t n) { (void)pid; (void)n; return at >= g_base ? 4 : -1; }
 static void put_file(const char *p, const char *t) { FILE *f = fopen(p, "w"); fputs(t, f); fclose(f); }
 static void log_(const char *s) { strcpy(g_try, s); }
@@ -156,6 +159,12 @@ int main(void) {
     g_liar = 0, g_code = 1;          /* 14.23: moved too, but its code reads. The write test goes to its real place */
     assert(try_(1, 0) == FW_CODE_OPEN && g_writes == 4 && !memcmp(g_tail, zero, 16) && !started());
     assert(try_(1, 1) == FW_CODE_NO_WRITE && g_writes == 2);
+    g_end = 0x8F6C000, g_base = 0x50780000;   /* 14.42, 01.002.001 (2026-12-28): v33 did not know it there */
+    assert(try_(1, 0) == FW_CODE_OPEN && fw_game_version(50) == 2);
+    g_end = 0x7000000;   /* its data says nothing (the generator is in): the entry point does */
+    g_entry = 0x4366790; assert(fw_game_version(50) == 2);
+    g_entry = 0x421AF60; assert(fw_game_version(50) == 3);
+    g_entry = 0x100; assert(fw_game_version(50) == 0);
     g_data = g_code = 0, g_end = 0x8F6C000;
     g_base = 0; assert(try_(0, 0) == FW_CODE_UNKNOWN && !g_writes);
     g_base = 0x400000, g_data = g_code = 1;

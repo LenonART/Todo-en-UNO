@@ -277,6 +277,28 @@ pid_t game_find_any_gta(void) {
     free(buf); return found;
 }
 
+/* The games and big apps that run now, by title, for the log of a console where GTA VI is not seen. */
+void game_list_apps(char *o, size_t n) {
+    int mib[4] = {CTL_KERN, KERN_PROC, KERN_PROC_PROC, 0};
+    size_t sz = 0, at = 0;
+    uint8_t *buf;
+    char tid[16];
+    snprintf(o, n, "none");
+    if (sysctl(mib, 4, NULL, &sz, NULL, 0) || !(buf = malloc(sz))) return;
+    if (!sysctl(mib, 4, buf, &sz, NULL, 0))
+        for (uint8_t *p = buf; p < buf + sz;) {
+            struct kinfo_proc *ki = (struct kinfo_proc *)p;
+            if (ki->ki_structsize <= 0) break;
+            p += ki->ki_structsize;
+            if (ki->ki_pid <= 0 || strncmp(ki->ki_comm, "eboot", 5)) continue;
+            if (title_of_pid(ki->ki_pid, tid)) snprintf(tid, sizeof tid, "no title");
+            const int k = snprintf(o + at, n - at, "%s%s (%s, pid %d)", at ? ", " : "", tid, ki->ki_comm, (int)ki->ki_pid);
+            if (k < 0 || (size_t)k >= n - at) break;
+            at += (size_t)k;
+        }
+    free(buf);
+}
+
 /* One look at the game for the Mod Menu (menu_step.h). Reads only. The two pointers are the ones its loader takes, with the
    values 01.002.001 ships: another version, or another menu already there, does not match. */
 void game_menu_look(struct menu_seen *o) {

@@ -7,6 +7,7 @@ typedef void (*game_log_fn)(const char *fmt, ...);
 
 pid_t game_find_gta(void);
 pid_t game_find_any_gta(void);
+void game_list_apps(char *o, size_t n);
 void game_menu_look(struct menu_seen *out);   /* for the Mod Menu: which game, its version, is a session open */
 int game_is_0103(pid_t pid);
 enum sound_slot { SOUND_GAME, SOUND_YTRADIO, SOUND_OTHER };

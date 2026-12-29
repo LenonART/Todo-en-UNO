@@ -36,6 +36,23 @@ Idiomas de los menús: español, inglés, francés y portugués (de Brasil).
 
 Nada modifica los archivos del juego: todo vive en memoria y desaparece al reiniciar.
 
+## Novedades de la v35
+
+- **Juego 01.002.002 (primera actualización de GTA VI):** el Mod Menu decía "no soportado" solo por el número y no entraba (visto en 13.60; el generador y la radio sí entraban). Ahora, si no conoce el número, mira el código del juego: si encaja con el de 01.002.001 o 01.003.001, usa esas direcciones. Antes de escribir comprueba, como siempre, que todas las funciones que usa estén en su sitio (`base/loader/src/game.cpp`).
+- **`estado.txt`:** si el menú no entra, dice el motivo y no la lista de versiones.
+- Lo demás es igual que en la v34. Probado solo en PC.
+
+## Novedades de la v34
+
+- **01.002.001 cargada en otra dirección:** la v33 decía "versión sin soporte" (visto en 14.42, juego en `0x50780000`). La marca que buscaba es un puntero y se mueve con el juego. Ahora la versión se sabe por el punto de entrada del programa, y si no por esa marca ya corregida (`src/svc/firmware.c`).
+- **Miami YTRadio en la rueda de radio** también en 01.003.001 y en juegos cargados en otra dirección. Antes ahí solo sonaba desde el menú.
+  - Aparece como la emisora "Miami YTRadio" y suena al elegirla. Con la rueda abierta, R2 es la siguiente canción y L2 la anterior.
+  - La pone el Mod Menu (`menu/pages/misc/youtube_station.cpp`), sin cambiar código del juego. Usa la misma emisora oculta que Miami YTRadio en 01.002.001.
+  - Se quita en Varios, Radio, "YouTube Music en la rueda de radio".
+  - No está el icono propio, ni aleatorio con Cuadrado, ni volumen con Triángulo. Eso sigue en la web (puerto 9201).
+- **`radio.log`:** si el juego no aparece, dice cada minuto (10 veces) qué títulos ve abiertos.
+- Probado solo en PC: `tests/firmware_test.c` y 500 pruebas del menú.
+
 ## Novedades de la v33
 
 - **Francés y portugués (de Brasil) en los dos menús**, además de español e inglés.

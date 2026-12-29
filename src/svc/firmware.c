@@ -46,12 +46,19 @@ static int copy(pid_t pid, intptr_t at, uint8_t *a, uint8_t *b, size_t n) {
     return !mdbg_copyout(pid, at, a, n) && !mdbg_copyout(pid, at, b, n) && !memcmp(a, b, n);
 }
 
-/* where the code of this version ends; 0: a version we do not know */
+/* where the code of this version ends; 0: a version we do not know. The program's entry point tells it wherever the game
+ * is loaded and whatever has been changed in it. The two places in its data are for when the kernel does not say it; the
+ * one of 01.002.001 is a pointer, so it moves with the game, and the generator changes it. */
+#define ENTRY_002 0x4366790
+#define ENTRY_003 0x421AF60
 static uint32_t code_end(pid_t pid) {
-    const intptr_t base = fw_game_base(pid);
+    const intptr_t base = fw_game_base(pid), entry = kernel_dynlib_entry_addr(pid, 0) - base;
     uint8_t a[8], b[8];
-    if (copy(pid, base + 0xA349AF8, a, b, 4) && !memcmp(a, "ORBI", 4)) return 0x8ECC000;   /* 01.003.001 */
-    if (copy(pid, base + 0xA2CAFF0, a, b, 8) && !memcmp(a, "\x30\x3b\xb5\x01\0\0\0\0", 8)) return 0x8F6C000;   /* 01.002.001 */
+    if (entry == ENTRY_003) return 0x8ECC000;   /* 01.003.001 */
+    if (entry == ENTRY_002) return 0x8F6C000;   /* 01.002.001 */
+    if (copy(pid, base + 0xA349AF8, a, b, 4) && !memcmp(a, "ORBI", 4)) return 0x8ECC000;
+    const uint64_t acquire = (uint64_t)base + 0x1753B30;
+    if (copy(pid, base + 0xA2CAFF0, a, b, 8) && !memcmp(a, &acquire, 8)) return 0x8F6C000;
     return 0;
 }
 

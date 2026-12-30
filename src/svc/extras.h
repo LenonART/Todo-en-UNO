@@ -1,7 +1,7 @@
 #pragma once
 #include <stddef.h>
 #include <stdint.h>
-/* All-in-one build only: other payloads carried inside TODO-EN-UNO-V35-PRIVADO.elf, byte for
+/* All-in-one build only: other payloads carried inside TODO-EN-UNO-V39-PRIVADO.elf, byte for
  * byte (extra/ *.elf). Each one runs as its own process via the ELF loader. */
 enum { VR_X_PS5DEBUG, VR_X_FRAMEGEN, VR_X_MENU, VR_X_YTRADIO, VR_X_PS5DEBUG14 };
 int vr_extra_bundled(int id);

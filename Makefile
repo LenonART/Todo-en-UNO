@@ -62,7 +62,7 @@ $(OUT): $(PLAYER_SRCS) src/player/spotify.h src/player/https.h src/player/trust_
 		-lSceUserService -lSceSystemService
 
 # 6. All-in-one: the same player with ps5debug, the frame generator, the Mod Menu and Miami YTRadio inside
-TODO_OUT     := TODO-EN-UNO-V35-PRIVADO.elf
+TODO_OUT     := TODO-EN-UNO-V39-PRIVADO.elf
 EXTRA_ELFS   := extra/ps5debug.elf extra/ps5debug14.elf extra/framegen.elf extra/menu.elf extra/ytradio.elf
 
 # The ELF loader's own server (GPL-3.0), started when the console's stops answering (src/svc/own_loader.c)

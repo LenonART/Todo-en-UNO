@@ -38,6 +38,44 @@ Idiomas de los menús: español, inglés, francés y portugués (de Brasil).
 
 Nada modifica los archivos del juego: todo vive en memoria y desaparece al reiniciar.
 
+## Novedades de la v39
+
+- **La cabeza y los pies que desaparecían** (capturas del 29-12-2026): el fallo está en los cuadros generados. El pelo suelto no sale en la profundidad ni en el movimiento que da el juego, y un pie rápido no estaba todavía donde se le buscaba, así que se les ponía encima el fondo.
+  - LSFG (`native/m3b3/mvfg.comp`, pase 9): el personaje se busca también hacia donde se mueve, y el pelo por el color.
+  - FSR3 (`native/m3b3/fsr3/fi_resolve.comp`): el pelo sigue al personaje, y el pie al borde inferior de la pantalla ya no usa el movimiento del suelo.
+  - Los sombreadores nuevos se ponen en el módulo ya compilado con `native/one/module_shaders.py`. No son más grandes que los de antes.
+  - Medido en PC con los mismos sombreadores y una escena hecha a mano (`native/tools/replay/personaje`). Falta verlo en la consola.
+  - Para apagarlo: carpeta `ps5-fg-noheadfix` (LSFG) o `ps5-fg-fsr3-shadowmove` (FSR3) en `/data/frame gen next by LenonART/`.
+- La caché de sombreadores es nueva: el primer arranque con la v39 vuelve a compilar.
+- El resto es la v38.
+
+## Novedades de la v38
+
+- **Francés y portugués en el menú del generador** (GTA VI): fila "Idioma", ahora ENGLISH, CHINESE, ESPAÑOL, FRANÇAIS y PORTUGUÊS. Cambia al momento y se guarda. Si cambias el idioma en el Mod Menu, el generador lo toma una vez al abrir el juego; después manda su propia fila.
+- **"Imagen del generador" también en el menú del generador:** página Escalado, hacia el final, debajo de "Idioma", "FSR4" o "Como la v2". Los dos menús van a la par y manda el último cambio. Se aplica al abrir el juego otra vez. Ocupa el sitio de "Capturar comparación", que ya no está.
+- **FSR4:** el desenfoque de movimiento del juego se apaga una vez (estaba puesto en los registros de la v37). Se puede volver a poner en el menú del generador. No está probado que sea la causa de las estelas.
+- **Avisos falsos del lanzador** corregidos.
+- El menú del generador para los demás juegos sigue solo en español.
+- El módulo ya compilado se cambia con `native/one/module_idiomas.py`, que compara cada byte antes de tocarlo.
+- Probado solo en PC.
+
+## Novedades de la v37
+
+- **Imagen del generador, en el Mod Menu:** Ajustes, "Imagen del generador": "FSR4" o "Como la v2". Sustituye a la línea `imagen=` de `radio.txt` de la v36, que ya no se lee. Se ve al cerrar el juego y abrirlo otra vez.
+  - "Como la v2": escalador y efectos propios del juego a 1440p y LSFG (FSR3 si la consola no tiene `Lossless.dll`).
+  - Se aplica una vez por cambio; después manda el menú del generador.
+- Lo demás es igual que en la v36. Probado solo en PC.
+
+## Novedades de la v36
+
+- **Arranque con menos parones.** En los registros de los testers, los primeros 24 a 41 s con el generador dentro tenían 4 o 5 pausas, 16 a 27 s en total. Dos causas, las dos quitadas en el módulo ya compilado con `native/one/module_quickstart.py`:
+  - Los 55 shaders de FSR4 y FSR3 se compilaban otra vez en cada inicio: su caché apuntaba a `/app0`, donde el juego no puede escribir. Ahora está en `/data/frame gen next by LenonART/ps5-shader-cache-v36`. **El primer inicio aún los compila; el cambio se nota desde el segundo.**
+  - Un volcado de diagnóstico escribía unas 9.500 líneas en `ps5-isa-all.txt` al arrancar. Apagado.
+- **El generador entra antes por debajo del 14.00.** Ya no espera 25 s fijos: 5 s después de Miami YTRadio, o 10 s en 01.003.001. Si un inicio no acaba bien, borra los shaders guardados y el siguiente espera los 25 s; con dos malos, la espera larga se queda (`native/one/quickstart.inc`).
+- **PS5 Pro:** con FSR4 pedido y PSSR vivo no se generaba ningún cuadro y la imagen quedaba en PSSR al 35 %. Ahora se apaga PSSR una vez (modo TAA). Se puede volver atrás en el menú del generador.
+- **Imagen como en la v2:** desde la v37 se elige en el Mod Menu.
+- Probado solo en PC: `quickstart_test`, `profiles_test` y la comprobación de los bytes cambiados del módulo.
+
 ## Novedades de la v35
 
 - **Juego 01.002.002 (primera actualización de GTA VI):** el Mod Menu decía "no soportado" solo por el número y no entraba (visto en 13.60; el generador y la radio sí entraban). Ahora, si no conoce el número, mira el código del juego: si encaja con el de 01.002.001 o 01.003.001, usa esas direcciones. Antes de escribir comprueba, como siempre, que todas las funciones que usa estén en su sitio (`base/loader/src/game.cpp`).

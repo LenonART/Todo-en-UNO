@@ -881,7 +881,7 @@ static void launch_extras(void) {
     g_fw14 = way == ROUTE_14;
     L("firmware %s (0x%08x): %s", fw, kernel_get_fw_version(),
       g_fw14 ? "route 14.xx, the game is looked at first" : "classic route, the order, waits and memory of v22");
-    snprintf(g_report.head, sizeof g_report.head, "Todo en UNO v35, firmware %s, %s", fw, route_name(way));
+    snprintf(g_report.head, sizeof g_report.head, "Todo en UNO v39, firmware %s, %s", fw, route_name(way));
     report(PART_GAME, "aun no se ha abierto");
     if (!g_fw14) ytradio_menu_only(0);   /* the radio looks at the game by itself here */
     int open = game_find_any_gta() > 0;
@@ -924,6 +924,7 @@ static void launch_extras(void) {
         step("3/4 generador: en espera, primero reviso el juego (firmware 14.xx)");
         return;
     }
+    int armed = g_framegen && vr_extra_running(VR_X_FRAMEGEN);
     if (g_framegen) {
         if (open) {
             L("framegen: GTA VI is already open, not launched: it goes in when the game closes");
@@ -931,15 +932,15 @@ static void launch_extras(void) {
         } else if (vr_extra_launch(VR_X_FRAMEGEN, Ls)) g_problem = "el generador no se pudo lanzar";
         else {   /* it stays resident and sends its two payloads itself: let both arrive before the next one */
             int t = 0;
-            while (!vr_extra_running(VR_X_FRAMEGEN) && t < 25) { sleep(1); t++; }
-            L("framegen: %s", t < 25 ? "resident and armed" : "sent, but not armed after 25 s (see its own logs)");
-            if (t >= 25) g_problem = "el generador no respondio";
+            while (!(armed = vr_extra_running(VR_X_FRAMEGEN)) && t < 25) { sleep(1); t++; }
+            L("framegen: %s", armed ? "resident and armed" : "sent, but not armed after 25 s (see its own logs)");
+            if (!armed) g_problem = "el generador no respondio";
             g_fg_sent = 1;
             sleep(3);
         }
     }
-    report(PART_FRAMEGEN, !g_framegen ? "apagado en radio.txt" : vr_extra_running(VR_X_FRAMEGEN) ? "listo, espera al juego" : "no quedo listo");
-    step(!g_framegen ? "3/4 generador: apagado en radio.txt" : vr_extra_running(VR_X_FRAMEGEN) ? "3/4 generador: listo" : "3/4 generador: NO esta listo");
+    report(PART_FRAMEGEN, !g_framegen ? "apagado en radio.txt" : armed ? "listo, espera al juego" : "no quedo listo");
+    step(!g_framegen ? "3/4 generador: apagado en radio.txt" : armed ? "3/4 generador: listo" : "3/4 generador: NO esta listo");
     /* The radio is Miami YTRadio: it hooks the same wheel sites and hidden station as our own
        game hooks, so with it on GTA6-FM installs nothing in the game (see main). */
     if (g_ytradio && g_fw14) L("ytradio: sent once the game is open and was looked at");
@@ -994,6 +995,7 @@ static void mirror_dir(const char *dir, const char *prefix) {
     for (struct dirent *e; (e = readdir(d));) {
         const char *x = strrchr(e->d_name, '.');
         if (!x || (strcmp(x, ".txt") && strcmp(x, ".log"))) continue;
+        if (!strcmp(e->d_name, "ps5-fg-arranque-abierto.txt")) continue;   /* a mark that comes and goes: an old copy misleads */
         char from[512], to[512];
         snprintf(from, sizeof from, "%s/%s", dir, e->d_name);
         snprintf(to, sizeof to, LOG_DIR "/%s%s", prefix, e->d_name);
@@ -1002,6 +1004,7 @@ static void mirror_dir(const char *dir, const char *prefix) {
     closedir(d);
 }
 static void mirror_logs(void) {
+    remove(LOG_DIR "/ps5-fg-arranque-abierto.txt");   /* copied by v36, v37 and v38 */
     mirror_dir(MIRROR_FG, "");
     mirror_dir(MIRROR_OTHER, "otros-juegos-");
     mirror_one(MIRROR_SPOTLESS, LOG_DIR "/spotless-watcher.log");
@@ -1406,6 +1409,7 @@ static void stay_resident(void) {
     double closed = now_s(), in_since = 0, looked = now_s();
     int looks = 0;
     L("resident: watching GTA VI (now %s)", seen > 0 ? "open" : "closed");
+    if (seen > 0 && !g_fw14) report(PART_GAME, "abierto (pid %d)", (int)seen);   /* opened while the parts were being sent */
     for (;;) {
         sleep(2);
         pid_t p = game_find_any_gta();
@@ -1469,7 +1473,7 @@ int main(void) {
         if (!pthread_create(&m, NULL, mirror_thread, NULL)) pthread_detach(m);
     }
     g_start_time = now_s();
-    L(vr_extra_bundled(VR_X_YTRADIO) ? "Todo en UNO v35 (GTA6-FM v2.0)" : "GTA6-FM v2.0");
+    L(vr_extra_bundled(VR_X_YTRADIO) ? "Todo en UNO v39 (GTA6-FM v2.0)" : "GTA6-FM v2.0");
     vr_loader_log(Ls);
     load_settings();
 
